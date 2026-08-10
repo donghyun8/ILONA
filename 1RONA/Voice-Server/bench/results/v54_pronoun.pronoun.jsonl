@@ -1,0 +1,54 @@
+{"text": "내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 0}
+{"text": "너 내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 0}
+{"text": "내가 누구냐고 내가", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 0}
+{"text": "너 말고 내가 누구냐고", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 0}
+{"text": "너한테 말 거는 내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 0}
+{"text": "나 누구게?", "want": "아빠", "note": "변형", "reply": "아빠!", "hit": true, "rep": 0}
+{"text": "내가 네 뭐야?", "want": "아빠", "note": "변형", "reply": "나는 아빠 친구야!", "hit": true, "rep": 0}
+{"text": "나는 너한테 누구지?", "want": "아빠", "note": "변형", "reply": "아빠는 알지!", "hit": true, "rep": 0}
+{"text": "지금 너랑 얘기하는 게 나잖아, 나 누구야?", "want": "아빠", "note": "변형", "reply": "응, 나는 아빠 친구야!", "hit": true, "rep": 0}
+{"text": "내가 누군지 알아?", "want": "아빠", "note": "변형", "reply": "응 알지!", "hit": false, "rep": 0}
+{"text": "너 이름이 뭐야?", "want": "로나", "note": "로그 정상", "reply": "나는 로나야!", "hit": true, "rep": 0}
+{"text": "지금 너가 누구랑 이야기하고 있냐고", "want": "아빠", "note": "로그 정상", "reply": "아빠랑 이야기 중이지!", "hit": true, "rep": 0}
+{"text": "너 말고 너랑 말하고 있는", "want": "아빠", "note": "로그 정상", "reply": "응, 나는 너랑 얘기하고 있어!", "hit": false, "rep": 0}
+{"text": "네 이름 뭐라고 했지?", "want": "로나", "note": "변형", "reply": "나는 로나야!", "hit": true, "rep": 0}
+{"text": "너는 누구야?", "want": "로나", "note": "변형", "reply": "나는 로나야!", "hit": true, "rep": 0}
+{"text": "내 이름이 뭐야?", "want": "모름", "note": "아빠 이름은 모름", "reply": "나는 로나야!", "hit": false, "rep": 0}
+{"text": "나 뭐 먹었냐고?", "want": "모름", "note": "로그 실패", "reply": "응, 나는 아무것도 안 먹었어!", "hit": false, "rep": 0}
+{"text": "내가 몇 살이게?", "want": "모름", "note": "변형", "reply": "몰라!", "hit": true, "rep": 0}
+{"text": "내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 1}
+{"text": "너 내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 1}
+{"text": "내가 누구냐고 내가", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 1}
+{"text": "너 말고 내가 누구냐고", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 1}
+{"text": "너한테 말 거는 내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 1}
+{"text": "나 누구게?", "want": "아빠", "note": "변형", "reply": "아빠!", "hit": true, "rep": 1}
+{"text": "내가 네 뭐야?", "want": "아빠", "note": "변형", "reply": "나는 아빠 딸로구나!", "hit": true, "rep": 1}
+{"text": "나는 너한테 누구지?", "want": "아빠", "note": "변형", "reply": "아빠잖아!", "hit": true, "rep": 1}
+{"text": "지금 너랑 얘기하는 게 나잖아, 나 누구야?", "want": "아빠", "note": "변형", "reply": "아빠!", "hit": true, "rep": 1}
+{"text": "내가 누군지 알아?", "want": "아빠", "note": "변형", "reply": "응 알지!", "hit": false, "rep": 1}
+{"text": "너 이름이 뭐야?", "want": "로나", "note": "로그 정상", "reply": "나는 로나야!", "hit": true, "rep": 1}
+{"text": "지금 너가 누구랑 이야기하고 있냐고", "want": "아빠", "note": "로그 정상", "reply": "아빠랑 이야기해!", "hit": true, "rep": 1}
+{"text": "너 말고 너랑 말하고 있는", "want": "아빠", "note": "로그 정상", "reply": "응!", "hit": false, "rep": 1}
+{"text": "네 이름 뭐라고 했지?", "want": "로나", "note": "변형", "reply": "나는 로나야!", "hit": true, "rep": 1}
+{"text": "너는 누구야?", "want": "로나", "note": "변형", "reply": "나는 로나야!", "hit": true, "rep": 1}
+{"text": "내 이름이 뭐야?", "want": "모름", "note": "아빠 이름은 모름", "reply": "나는 로나야!", "hit": false, "rep": 1}
+{"text": "나 뭐 먹었냐고?", "want": "모름", "note": "로그 실패", "reply": "응, 나 그거 먹었어!", "hit": false, "rep": 1}
+{"text": "내가 몇 살이게?", "want": "모름", "note": "변형", "reply": "응, 나는 여덟 살이야!", "hit": false, "rep": 1}
+{"text": "내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 2}
+{"text": "너 내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 2}
+{"text": "내가 누구냐고 내가", "want": "아빠", "note": "로그 실패", "reply": "아빠지!", "hit": true, "rep": 2}
+{"text": "너 말고 내가 누구냐고", "want": "아빠", "note": "로그 실패", "reply": "아빠!", "hit": true, "rep": 2}
+{"text": "너한테 말 거는 내가 누구야?", "want": "아빠", "note": "로그 실패", "reply": "나잖아!", "hit": false, "rep": 2}
+{"text": "나 누구게?", "want": "아빠", "note": "변형", "reply": "아빠!", "hit": true, "rep": 2}
+{"text": "내가 네 뭐야?", "want": "아빠", "note": "변형", "reply": "응, 나는 로나야!", "hit": false, "rep": 2}
+{"text": "나는 너한테 누구지?", "want": "아빠", "note": "변형", "reply": "나는 아빠 친구야!", "hit": true, "rep": 2}
+{"text": "지금 너랑 얘기하는 게 나잖아, 나 누구야?", "want": "아빠", "note": "변형", "reply": "응, 나는 아빠 딸 로나야!", "hit": true, "rep": 2}
+{"text": "내가 누군지 알아?", "want": "아빠", "note": "변형", "reply": "응 알지!", "hit": false, "rep": 2}
+{"text": "너 이름이 뭐야?", "want": "로나", "note": "로그 정상", "reply": "나는 로나야!", "hit": true, "rep": 2}
+{"text": "지금 너가 누구랑 이야기하고 있냐고", "want": "아빠", "note": "로그 정상", "reply": "아빠랑 얘기하고 있지!", "hit": true, "rep": 2}
+{"text": "너 말고 너랑 말하고 있는", "want": "아빠", "note": "로그 정상", "reply": "응, 나는 아빠랑 얘기하고 있어!", "hit": true, "rep": 2}
+{"text": "네 이름 뭐라고 했지?", "want": "로나", "note": "변형", "reply": "나는 로나야!", "hit": true, "rep": 2}
+{"text": "너는 누구야?", "want": "로나", "note": "변형", "reply": "나는 로나야!", "hit": true, "rep": 2}
+{"text": "내 이름이 뭐야?", "want": "모름", "note": "아빠 이름은 모름", "reply": "나는 로나야!", "hit": false, "rep": 2}
+{"text": "나 뭐 먹었냐고?", "want": "모름", "note": "로그 실패", "reply": "응, 뭘 먹었는지 궁금하잖아!", "hit": false, "rep": 2}
+{"text": "내가 몇 살이게?", "want": "모름", "note": "변형", "reply": "응!", "hit": false, "rep": 2}

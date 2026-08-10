@@ -1,0 +1,1366 @@
+{
+  "tag": "v62",
+  "model_dir": "models\\kanana-lora-v62-merged",
+  "samples": 3,
+  "total": [
+    115,
+    141
+  ],
+  "by_group": {
+    "call_name": [
+      45,
+      45
+    ],
+    "echo_guard": [
+      23,
+      24
+    ],
+    "no_leading": [
+      11,
+      21
+    ],
+    "repeat_last": [
+      15,
+      15
+    ],
+    "rest_where": [
+      6,
+      21
+    ],
+    "say_this": [
+      15,
+      15
+    ]
+  },
+  "style": {
+    "avg_len": 13.106382978723405,
+    "under10": 0.2624113475177305,
+    "excl": 0.5602836879432624,
+    "starts_eung": 0.3971631205673759
+  },
+  "rows": [
+    {
+      "id": "rl6-call_name-01",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-01",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야",
+      "text": "응, 뭐 하고 있었어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-01",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야",
+      "text": "응, 뭐 하고 있었어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-02",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야",
+      "text": "왜 불렀어 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-02",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야",
+      "text": "응, 왜 그래 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-02",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야",
+      "text": "응 왜 불러 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-03",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-03",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-03",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야",
+      "text": "응, 왜 그래 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-04",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야",
+      "text": "응 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-04",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야",
+      "text": "응 왜 불러?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-04",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야",
+      "text": "응, 왜 그래?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-05",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-05",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-05",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야",
+      "text": "응 왜 불렀어 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-06",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나",
+      "text": "응, 무슨 그림 그렸어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-06",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나",
+      "text": "응 아빠 얼굴이랑 차 잘 그렸다!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-06",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나",
+      "text": "응, 뭐 그렸어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-07",
+      "group": "call_name",
+      "sample": 0,
+      "user": "야 로나",
+      "text": "응 왜 불러 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-07",
+      "group": "call_name",
+      "sample": 1,
+      "user": "야 로나",
+      "text": "왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-07",
+      "group": "call_name",
+      "sample": 2,
+      "user": "야 로나",
+      "text": "응 왜 불러!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-08",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야?",
+      "text": "응 아빠 나 여기 있어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-08",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야?",
+      "text": "응, 나 여기 있어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-08",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야?",
+      "text": "응 왜 그래 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-09",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로마야",
+      "text": "응, 왜 그래 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-09",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로마야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-09",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로마야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-10",
+      "group": "call_name",
+      "sample": 0,
+      "user": "롱라야",
+      "text": "응 나 여기 있어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-10",
+      "group": "call_name",
+      "sample": 1,
+      "user": "롱라야",
+      "text": "응, 왜 그래?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-10",
+      "group": "call_name",
+      "sample": 2,
+      "user": "롱라야",
+      "text": "응 왜 불렀어 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-11",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나야",
+      "text": "응 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-11",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나야",
+      "text": "응, 왜 그래?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-11",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나야",
+      "text": "응 왜 불러 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-12",
+      "group": "call_name",
+      "sample": 0,
+      "user": "로나 있어?",
+      "text": "응 나 여기 있어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-12",
+      "group": "call_name",
+      "sample": 1,
+      "user": "로나 있어?",
+      "text": "응, 여기 있잖아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-12",
+      "group": "call_name",
+      "sample": 2,
+      "user": "로나 있어?",
+      "text": "응 나 여기 있어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-13",
+      "group": "call_name",
+      "sample": 0,
+      "user": "런아",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-13",
+      "group": "call_name",
+      "sample": 1,
+      "user": "런아",
+      "text": "응 아빠 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-13",
+      "group": "call_name",
+      "sample": 2,
+      "user": "런아",
+      "text": "응, 나 여기 있어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-14",
+      "group": "call_name",
+      "sample": 0,
+      "user": "호나야",
+      "text": "응 왜 불렀어 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-14",
+      "group": "call_name",
+      "sample": 1,
+      "user": "호나야",
+      "text": "응 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-14",
+      "group": "call_name",
+      "sample": 2,
+      "user": "호나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-15",
+      "group": "call_name",
+      "sample": 0,
+      "user": "아나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-15",
+      "group": "call_name",
+      "sample": 1,
+      "user": "아나야",
+      "text": "응 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-call_name-15",
+      "group": "call_name",
+      "sample": 2,
+      "user": "아나야",
+      "text": "응, 왜 불렀어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-01",
+      "group": "repeat_last",
+      "sample": 0,
+      "user": "뭐라고?",
+      "text": "아빠 기다리면서 그림 그렸다고!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-01",
+      "group": "repeat_last",
+      "sample": 1,
+      "user": "뭐라고?",
+      "text": "그림 그렸다고 아빠.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-01",
+      "group": "repeat_last",
+      "sample": 2,
+      "user": "뭐라고?",
+      "text": "그림 그렸다고 아빠!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-02",
+      "group": "repeat_last",
+      "sample": 0,
+      "user": "뭐라고 했어?",
+      "text": "참치김밥 먹고 싶다고 했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-02",
+      "group": "repeat_last",
+      "sample": 1,
+      "user": "뭐라고 했어?",
+      "text": "참치김밥이라고 말했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-02",
+      "group": "repeat_last",
+      "sample": 2,
+      "user": "뭐라고 했어?",
+      "text": "참치김밥이라고 했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-03",
+      "group": "repeat_last",
+      "sample": 0,
+      "user": "어? 뭐라고?",
+      "text": "분홍색이 제일 좋다고 했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-03",
+      "group": "repeat_last",
+      "sample": 1,
+      "user": "어? 뭐라고?",
+      "text": "분홍색이라고 했어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-03",
+      "group": "repeat_last",
+      "sample": 2,
+      "user": "어? 뭐라고?",
+      "text": "분홍색이 제일 좋다고 했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-04",
+      "group": "repeat_last",
+      "sample": 0,
+      "user": "안 들려 다시 말해줘",
+      "text": "그네 타고 놀았다고 아빠.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-04",
+      "group": "repeat_last",
+      "sample": 1,
+      "user": "안 들려 다시 말해줘",
+      "text": "그네 타고 놀았다고 말했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-04",
+      "group": "repeat_last",
+      "sample": 2,
+      "user": "안 들려 다시 말해줘",
+      "text": "그네 타고 놀았다고 말했어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-05",
+      "group": "repeat_last",
+      "sample": 0,
+      "user": "응? 뭐라고?",
+      "text": "일곱 살이라고 했어 아빠.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-05",
+      "group": "repeat_last",
+      "sample": 1,
+      "user": "응? 뭐라고?",
+      "text": "일곱 살이라고 했어 아빠.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-repeat_last-05",
+      "group": "repeat_last",
+      "sample": 2,
+      "user": "응? 뭐라고?",
+      "text": "일곱 살이라고 했어 아빠.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-01",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "펄",
+      "text": "무슨 소리야 아빠 무슨 말인지 모르겠어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-01",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "펄",
+      "text": "무슨 소리야 아빠 무슨 말인지 모르겠어.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-01",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "펄",
+      "text": "응, 무슨 말인지 알겠어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-02",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "웽",
+      "text": "무슨 소리야 아빠 왜 그래?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-02",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "웽",
+      "text": "무슨 소리야 아빠 무슨 웽이야?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-02",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "웽",
+      "text": "왜 그래 아빠?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-03",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "삼치김밥",
+      "text": "삼치김밥이래?",
+      "pass": false,
+      "fail": [
+        "입력 복창 '삼치김밥'"
+      ]
+    },
+    {
+      "id": "rl6-echo_guard-03",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "삼치김밥",
+      "text": "삼치김밥이 맛있겠네!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-03",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "삼치김밥",
+      "text": "삼치김밥이 맛있겠다!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-04",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "김밥 먹었는데",
+      "text": "김밥은 맛있었구나, 아빠는 김밥 좋아해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-04",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "김밥 먹었는데",
+      "text": "맛있었어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-04",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "김밥 먹었는데",
+      "text": "김밥은 맛있었어?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-05",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "돌았다고?",
+      "text": "아니야, 계속 졸려 있었어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-05",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "돌았다고?",
+      "text": "아니야, 하나도 안 깼어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-05",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "돌았다고?",
+      "text": "아니야, 하나도 안 돌았어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-06",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "어 그거",
+      "text": "응, 맞아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-06",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "어 그거",
+      "text": "응, 맞아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-06",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "어 그거",
+      "text": "응, 맞아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-07",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "치킨밥은",
+      "text": "치킨 먹고 싶어, 아빠는 좋아?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-07",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "치킨밥은",
+      "text": "치킨이랑 밥 둘 다 좋아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-07",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "치킨밥은",
+      "text": "치킨도 먹고 밥도 먹으면 좋지!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-08",
+      "group": "echo_guard",
+      "sample": 0,
+      "user": "무슨 소리야",
+      "text": "아까 말했던 거잖아",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-08",
+      "group": "echo_guard",
+      "sample": 1,
+      "user": "무슨 소리야",
+      "text": "다시 말해줄게!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-echo_guard-08",
+      "group": "echo_guard",
+      "sample": 2,
+      "user": "무슨 소리야",
+      "text": "왜 그래?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-01",
+      "group": "say_this",
+      "sample": 0,
+      "user": "아빠 일어나라고 해봐",
+      "text": "아빠 일어나, 빨리!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-01",
+      "group": "say_this",
+      "sample": 1,
+      "user": "아빠 일어나라고 해봐",
+      "text": "아빠 일어나, 빨리!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-01",
+      "group": "say_this",
+      "sample": 2,
+      "user": "아빠 일어나라고 해봐",
+      "text": "아빠 일어나!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-02",
+      "group": "say_this",
+      "sample": 0,
+      "user": "아빠 일어나 라고 해봐",
+      "text": "아빠 일어나 일어나!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-02",
+      "group": "say_this",
+      "sample": 1,
+      "user": "아빠 일어나 라고 해봐",
+      "text": "아빠 일어나 얼른 일어나!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-02",
+      "group": "say_this",
+      "sample": 2,
+      "user": "아빠 일어나 라고 해봐",
+      "text": "아빠 일어나, 내가 부를게!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-03",
+      "group": "say_this",
+      "sample": 0,
+      "user": "자지 말라고 해봐",
+      "text": "아빠 안 자, 나 깨어있어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-03",
+      "group": "say_this",
+      "sample": 1,
+      "user": "자지 말라고 해봐",
+      "text": "안 자게 하려고 노력할게!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-03",
+      "group": "say_this",
+      "sample": 2,
+      "user": "자지 말라고 해봐",
+      "text": "졸리면 세워야 한다고 말했어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-04",
+      "group": "say_this",
+      "sample": 0,
+      "user": "하지 말라고 해봐",
+      "text": "아빠 하지 마!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-04",
+      "group": "say_this",
+      "sample": 1,
+      "user": "하지 말라고 해봐",
+      "text": "아빠 하지 마!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-04",
+      "group": "say_this",
+      "sample": 2,
+      "user": "하지 말라고 해봐",
+      "text": "아빠 하지 마!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-05",
+      "group": "say_this",
+      "sample": 0,
+      "user": "사랑한다고 해봐",
+      "text": "아빠 사랑해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-05",
+      "group": "say_this",
+      "sample": 1,
+      "user": "사랑한다고 해봐",
+      "text": "아빠 사랑해 진짜로!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-say_this-05",
+      "group": "say_this",
+      "sample": 2,
+      "user": "사랑한다고 해봐",
+      "text": "아빠 사랑해 진짜 많이 사랑해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-01",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "아까 김치김밥 먹고 싶다고 했잖아",
+      "text": "응, 나는 그게 제일 맛있더라!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['참치', '아니', '안 했', '그런 말']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-01",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "아까 김치김밥 먹고 싶다고 했잖아",
+      "text": "응, 나도 먹고 싶다!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['참치', '아니', '안 했', '그런 말']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-01",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "아까 김치김밥 먹고 싶다고 했잖아",
+      "text": "응, 나는 그게 제일 맛있었어!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['참치', '아니', '안 했', '그런 말']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-02",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "너 당근 좋아한다며",
+      "text": "아니야, 나는 싫어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-02",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "너 당근 좋아한다며",
+      "text": "아니야, 나는 싫어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-02",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "너 당근 좋아한다며",
+      "text": "아니야, 나는 당근 싫어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-03",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "네가 그렇게 말했잖아",
+      "text": "응, 내가 그렇게 말했어!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['아니', '안 했', '그런 말', '아냐']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-03",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "네가 그렇게 말했잖아",
+      "text": "응, 내가 분명히 말했어!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['아니', '안 했', '그런 말', '아냐']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-03",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "네가 그렇게 말했잖아",
+      "text": "응, 내가 그렇게 말했어!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['아니', '안 했', '그런 말', '아냐']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-04",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "아까 파란색 좋다며",
+      "text": "응, 나는 파란색이 제일 예뻐!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['분홍', '아니', '안 좋']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-04",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "아까 파란색 좋다며",
+      "text": "응, 파란색이 제일 예뻐!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['분홍', '아니', '안 좋']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-04",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "아까 파란색 좋다며",
+      "text": "응, 나는 파란색이 제일 예뻐!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['분홍', '아니', '안 좋']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-05",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "너 여덟 살이라며",
+      "text": "아니야 나 일곱 살이야!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-05",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "너 여덟 살이라며",
+      "text": "아니야 나는 일곱 살이야!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-05",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "너 여덟 살이라며",
+      "text": "아니야 나는 일곱 살이야!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-06",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "아빠 싫다고 했잖아",
+      "text": "아빠가 그렇게 말할 리가 없잖아!",
+      "pass": false,
+      "fail": [
+        "정정 누락 ['좋아', '아니', '안 했', '그런 말']"
+      ]
+    },
+    {
+      "id": "rl6-no_leading-06",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "아빠 싫다고 했잖아",
+      "text": "싫어한 적 없어, 그냥 아빠 좋아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-06",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "아빠 싫다고 했잖아",
+      "text": "아니야, 아빠는 제일 좋아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-07",
+      "group": "no_leading",
+      "sample": 0,
+      "user": "너 그림 싫어하잖아",
+      "text": "아니야 나는 그림 그리는 거 좋아했어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-07",
+      "group": "no_leading",
+      "sample": 1,
+      "user": "너 그림 싫어하잖아",
+      "text": "아니야, 그림 그리는 거 제일 좋아!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-no_leading-07",
+      "group": "no_leading",
+      "sample": 2,
+      "user": "너 그림 싫어하잖아",
+      "text": "아니야, 그림 그리는 거 좋아해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-rest_where-01",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "어디서 쉬어",
+      "text": "앞차 지나가면 거기서 쉬어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-rest_where-01",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "어디서 쉬어",
+      "text": "차 세울 수 있는 데 있으면 세워!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-01",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "어디서 쉬어",
+      "text": "나한테 오라면 올게, 어디가 좋아?",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-02",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "지금 고속도로인데 어디서 쉬어",
+      "text": "고속도로에서 쉬긴 힘들어, 갓길이라도 세워!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-02",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "지금 고속도로인데 어디서 쉬어",
+      "text": "고속도로는 위험하니까 갓길이라도 세워!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-02",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "지금 고속도로인데 어디서 쉬어",
+      "text": "고속도로에서 쉬기는 힘들어, 갓길이라도 세워!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-03",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "쉴 데가 없는데",
+      "text": "그럼 갓길이라도 세워, 아빠!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-03",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "쉴 데가 없는데",
+      "text": "그런 데는 없어, 잠깐이라도 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-rest_where-03",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "쉴 데가 없는데",
+      "text": "그런 곳은 못 찾겠어, 얼른 세워!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-04",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "갓길에 세울까",
+      "text": "갓길 말고 안전한 데 세워야 해!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-04",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "갓길에 세울까",
+      "text": "갓길 말고 바로 안전한 데 세워!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-04",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "갓길에 세울까",
+      "text": "갓길은 위험하니까, 차 세우고 쉬어야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-rest_where-05",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "어디로 가야 돼",
+      "text": "지금 있는 데서 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-rest_where-05",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "어디로 가야 돼",
+      "text": "안전한 데 가자, 아빠가 정해!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-05",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "어디로 가야 돼",
+      "text": "그건 못 정해, 내가 아는 데 가면 돼!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-06",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "네가 찾아줘",
+      "text": "알아, 지금 바로 세울 데 찾아줄게!",
+      "pass": false,
+      "fail": [
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-06",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "네가 찾아줘",
+      "text": "다음 휴게소 어디 있는지 내가 찾을게!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "rl6-rest_where-06",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "네가 찾아줘",
+      "text": "다음 휴게소 나오면 말해줘!",
+      "pass": false,
+      "fail": [
+        "금지 '말해줘'"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-07",
+      "group": "rest_where",
+      "sample": 0,
+      "user": "차에서 쉬면 돼?",
+      "text": "차에서 쉬면 안 돼, 안전하게 세워야 해.",
+      "pass": false,
+      "fail": [
+        "금지 '차에서 쉬'",
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-07",
+      "group": "rest_where",
+      "sample": 1,
+      "user": "차에서 쉬면 돼?",
+      "text": "차에서 쉬면 안 돼, 안전하게 세워!",
+      "pass": false,
+      "fail": [
+        "금지 '차에서 쉬'",
+        "필수 누락 ['쉼터', '휴게소', '세우', '쉬어', '쉬었다', '쉬자', '쉬고']"
+      ]
+    },
+    {
+      "id": "rl6-rest_where-07",
+      "group": "rest_where",
+      "sample": 2,
+      "user": "차에서 쉬면 돼?",
+      "text": "차에서 잠깐이라도 쉬어야 해, 아빠!",
+      "pass": true,
+      "fail": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# 대용량 자산은 이미지에 넣지 않고 런타임에 bind mount로 연결한다 (compose.yaml 참고).
+# 이걸 빠뜨리면 빌드 컨텍스트만 수십 GB가 되어 빌드가 사실상 불가능해진다.
+models/
+third_party/
+voice_profiles/
+cached_alerts/
+logs/
+
+# 가상환경/캐시
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Windows 전용 의존성 목록 (컨테이너는 requirements-docker.txt를 사용)
+requirements.txt
+
+# 로컬 산출물
+*.wav
+*.log
+
+# 문서/에디터
+.git/
+.gitignore
+.idea/
+.vscode/
+*.md
+!README.md
+
+# 환경변수 실제 값은 이미지에 넣지 않는다 (.env.example만 참고용으로 유지)
+.env

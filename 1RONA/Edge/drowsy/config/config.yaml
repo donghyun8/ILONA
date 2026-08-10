@@ -1,0 +1,174 @@
+# ============================================================
+# 졸음운전 감지 프로젝트 설정
+# ============================================================
+
+# ---- 1단계: 규칙 기반 임계값 ----
+# 프레임 카운트가 아니라 "실제 몇 초 지속됐는가"로 판단한다 (fps에 따라 프레임수가 뜻하는
+# 시간이 달라지는 문제를 피하기 위함). 근거: 정상 깜빡임은 0.15~0.25초, microsleep(졸음성
+# 눈감음)은 통상 0.5초 이상 지속된다 (arxiv.org/pdf/2110.11223 등). 다만 사람도 가끔
+# 0.5~1초짜리 "느린 깜빡임"을 자연스럽게 하므로, 눈감음은 2단계로 판단한다:
+#   - eye_closed_immediate_sec 이상: 그 자체로 바로 경고 (명백한 microsleep)
+#   - eye_closed_slow_sec 이상(더 짧음): "느린 깜빡임 1회"로 기록, 반복돼야만 경고
+rule_based:
+  # ear_threshold/head_pitch_*_deg는 "캘리브레이션을 못 하는 경우"(예: extract_features.py의
+  # AIHub 배치 처리 - 여러 사람 데이터를 한꺼번에 다룸)를 위한 고정 기본값이다. 실시간 웹캠
+  # 데모(demo_webcam_*.py)는 시작할 때 몇 초간 정면 응시로 이 사람의 기준값을 재서
+  # calibration.py의 apply_calibration()으로 아래 값을 덮어쓴다 - 눈 크기/카메라 거리/각도가
+  # 사람·세팅마다 달라서 절대값 하나로는 다 안 맞기 때문.
+  ear_threshold: 0.21                 # 이 값 미만이면 (머리가 신뢰 가능한 각도일 때) 눈 감김
+  ear_closed_ratio: 0.68              # 각도별 정상 EAR의 이 비율 미만이면 눈 감김
+  eye_closed_slow_sec: 1.0            # 이 이상이면 "느린 깜빡임" 1회로 카운트
+  eye_closed_immediate_sec: 1.8       # 이 이상 감고 있으면 반복 여부 상관없이 즉시 경고
+  slow_blink_window_seconds: 60       # 느린 깜빡임 반복 횟수를 세는 윈도우 (초)
+  slow_blink_rate_threshold: 3        # 윈도우 내 이 횟수 이상이면 졸음 신호로 인정
+  mar_threshold: 0.6                  # 이 값 이상이면 하품 프레임
+  yawn_min_duration_sec: 0.6          # 이 이상 지속돼야 "하품" 확정
+  perclos_window_seconds: 30          # PERCLOS 계산 윈도우 (초) - 통상 1분이지만 빠른 시연을 위해 30초로 단축
+  perclos_drowsy_threshold: 0.2       # 윈도우 내 눈감음 비율 임계값 (문헌상 일반 범위 0.15~0.3)
+
+  # 머리자세(pitch, 도 단위, 양수=아래로 숙임). 실측 결과 "중립 자세"의 절대각도 자체가
+  # 세션마다 0~5도였다가 22~30도였다가 할 정도로 카메라 위치/자세에 따라 들쭉날쭉해서,
+  # 절대각도보다 "기준(정면 응시) 대비 몇 도 더 숙였는가"가 훨씬 안정적이다.
+  # head_pitch_down_offset_deg/nod_min_duration_sec/nod_rate_threshold는 원래 15도/0.4초/3회로
+  # 잡아뒀는데, 실측해보니 스트레칭처럼 잠깐 고개를 숙이는 동작도 자꾸 "숙임"으로 잡혀
+  # frequent_head_nod 오탐이 났다. 졸음성 끄덕임은 스트레칭보다 더 깊이 숙이고 더 오래
+  # 버티는 경향이 있어서, 각도/지속시간/반복횟수를 모두 조금씩 올려 스쳐가는 동작은
+  # 덜 잡히게 했다.
+  head_pitch_down_deg: 12                 # 캘리브레이션 없을 때 폴백용 절대값
+  head_pitch_unreliable_deg: 30           # 이보다 숙이면 EAR 신뢰 불가
+  head_pitch_up_unreliable_deg: -22       # 이보다 젖히면 EAR 신뢰 불가
+  head_pitch_down_offset_deg: 8           # 최신 모델: 고개 숙임 민감도 조정
+  head_pitch_unreliable_offset_deg: 26    # 캘리브레이션 시 기준각 ± 신뢰 범위
+
+  # 좌우로 고개를 돌려도(yaw) 옆모습이 되면서 EAR이 똑같이 왜곡된다 (실측: 정면 기준에서
+  # 30도 넘게 돌아간 채로 몇 초 있으니 EAR이 0.08~0.2 사이에서 계속 흔들림 - 실제 눈감음이
+  # 아니라 랜드마크 왜곡). pitch와 달리 좌/우 대칭이라 "기준 대비 편차의 절대값"으로 본다.
+  head_yaw_neutral_deg: 0.0         # 캘리브레이션 없을 때 폴백용 기준각 (정면=0으로 가정)
+  head_yaw_unreliable_deg: 33       # 기준각 대비 이 이상 좌우로 돌아가면 EAR 신뢰 안 함
+  calibration_min_yaw_range_deg: 44
+  calibration_min_pitch_range_deg: 26
+  head_away_min_duration_sec: 2.5
+  head_away_flicker_grace_sec: 0.5
+  nod_min_duration_sec: 0.7         # 이 이상 숙이고 있어야 "숙임 1회"로 카운트 (스쳐가는 동작 제외)
+  nod_window_seconds: 60            # 숙임 반복 횟수를 세는 윈도우 (초)
+  nod_rate_threshold: 4             # 윈도우 내 이 횟수 이상 반복 숙여야 졸음 신호로 인정
+
+  # ---- 눈 가림 중 고개 떨굼 대체 판정 ----
+  # 선글라스 등으로 눈이 가려지면 눈감음 신호를 못 쓰므로, 고개 떨굼으로 대신 판단한다.
+  # 위 nod_rate_threshold(반복 횟수 필요)와 달리, 가려진 상태에서는 반복을 기다릴 여유가
+  # 없다고 보고 한 번만 오래 떨궈도(occluded_head_drop_immediate_sec) 바로 졸음으로 본다.
+  # 다시 들었다고 바로 정상 처리하면 살짝 든 순간의 흔들림에 오락가락할 수 있어서, 든
+  # 상태가 occluded_head_drop_recovery_sec 이상 유지돼야만 해제한다.
+  occluded_head_drop_immediate_sec: 0.7
+  occluded_head_drop_recovery_sec: 0.5
+
+  # 반복횟수 창(slow_blink_window_seconds/nod_window_seconds)이 60초라, 짧은 시간에 몰아서
+  # 트리거하면(예: 테스트) 실제로는 멀쩡해져도 최대 1분 가까이 경고가 남을 수 있다.
+  # 눈뜨고 고개도 안 숙인 "확실히 멀쩡한" 상태가 이만큼(초) 이어지면 그 반복 카운트를 지운다.
+  recovery_alert_sec: 0.5
+
+  # ---- 에스컬레이션: "최근 몇 분 중 졸음 상태였던 시간의 비율" ----
+  # recovery_alert_sec와 달리 이건 수 초 안 멀쩡하다고 지워지지 않는다 - 반복되는 졸음
+  # 경향 자체를 보려는 것이라, escalation_window_seconds가 지나야(=오래된 판정이 창 밖으로
+  # 자연히 밀려나야) 비율이 줄어든다.  # 3단계로 나눈 이유는 "반복은 되지만 아직 가벼운 경고"
+  # 와 "정말 쉬어야 하는 위험"을 한 단계로 뭉뚱그리지 않기 위함 - 필요하면 이 세 값만
+  # 바꿔서 민감도를 조절하면 된다 (level1 < level2 < level3 순서를 지켜야 함).
+  escalation_time_constant_sec: 60    # EMA의 시정수(Time Constant), 클수록 값이 천천히 변함
+  
+  # 진입(Up) 임계값: 이 비율 이상이면 해당 위험 단계로 진입
+  escalation_level1_up_ratio: 0.10
+  escalation_level2_up_ratio: 0.20
+  escalation_level3_up_ratio: 0.25
+
+  # 해제(Down) 임계값: 이 비율 미만으로 떨어져야 해당 위험 단계에서 아래로 내려감 (히스테리시스 하한선)
+  escalation_level1_down_ratio: 0.05
+  escalation_level2_down_ratio: 0.15
+  escalation_level3_down_ratio: 0.20
+
+  # 쿨다운 타임: 한 번 단계가 올라가면, 지표가 즉시 좋아지더라도 최소 이 시간(초) 동안은 하락 불가
+  escalation_cooldown_sec: 5.0
+
+  # 얼굴이 아예 안 보이는 상태(고개가 완전히 꺾여 프레임 밖으로 나가는 등)가 이만큼(초)
+  # 이상 계속되면 그 자체를 졸음 신호로 본다.
+  no_face_min_duration_sec: 3.0
+
+  # ---- 가림 감지 (선글라스=눈, 마스크 등=입) ----
+  # 주 신호는 선명도(라플라시안 분산)를 "이 사람 본인의 캘리브레이션된 뜬눈/입 선명도" 대비
+  # 비교한 것이다 (calibration.py가 apply_calibration()에서 cfg에 넣어줌). 캘리브레이션이
+  # 없는 경우(예: 배치 처리)엔 이마 대비 밝기+저분산(어둡고 균일=선글라스 등) 조건으로
+  # 대체한다.
+  # 실측해보니 선명도 하락만으로 눈 가림을 판정하면 일반 안경도 자주 걸려 너무 민감했다.
+  # 안경(도수/반사)은 선명도는 좀 떨어져도 눈 영역이 이마 대비 뚜렷하게 어두워지진 않는
+  # 반면, 선글라스는 렌즈 색 때문에 확연히 어두워진다. 그래서 이제 눈 가림은 "선명도 하락
+  # + 이마 대비 어두움"을 둘 다 요구해서 안경은 걸러내고 선글라스만 잡는다
+  # (metrics.detect_occlusion 참고).
+  occlusion_eye_sharp_ratio: 0.35     # 눈 영역 선명도가 캘리브레이션 기준의 이 비율 미만이면 가림 후보
+  occlusion_eye_dark_ratio: 0.55      # 눈 영역 밝기가 이마 대비 이 비율 미만이면 가림 후보 (선명도 조건과 AND)
+  occlusion_eye_sharp_norm_min: 0.6
+  occlusion_eye_chroma_dist: 0.06
+  occlusion_eye_std_max: 18           # (캘리브레이션 없을 때 대체, 보조) 눈 영역이 이 값보다 균일하면 가림 신호 보강
+  # 마스크도 실측해보니 살짝만 걸쳐도(턱스크, 손이 잠깐 스침 등) 자주 오탐이 나서, 확실히
+  # 가려졌을 때만 잡히도록 기준을 더 엄격하게(값을 낮춰서 더 큰 하락을 요구) 잡았다.
+  occlusion_mouth_sharp_ratio: 0.2    # 입 영역 선명도가 캘리브레이션 기준의 이 비율 미만이면 가림
+  occlusion_mouth_dark_ratio: 0.45
+  occlusion_mouth_sharp_norm_min: 0.35
+  occlusion_mouth_chroma_dist: 0.055
+  occlusion_mouth_mar_max: 0.3
+  occlusion_mouth_diff_ratio: 0.35    # (캘리브레이션 없을 때 대체) 입 영역 밝기가 이마와 이 비율 이상 차이나면 가림 후보
+  occlusion_mouth_std_max: 15         # (캘리브레이션 없을 때 대체, 보조) 입 영역이 이 값보다 균일하면 가림 신호 보강
+  # 원시 가림 신호는 조명 흔들림/자동초점/랜드마크 지터로 프레임마다 값이 튀어서, 가만히
+  # 있어도 가림이 껐다 켜졌다 하는 오탐이 있었다. 선글라스/마스크는 순간적인 게 아니라
+  # 계속 쓰고 있는 상태이므로, 이 시간(초) 이상 연속으로 감지돼야 실제 가림으로 인정한다.
+  occlusion_min_duration_sec: 0.4
+  occlusion_smoothing_window_sec: 1.0
+  occlusion_smoothing_enter_ratio: 0.5
+  occlusion_smoothing_exit_ratio: 0.2
+
+  # ---- 캘리브레이션 (demo_webcam_*.py 시작 시) ----
+  # 정면/위/아래/오른쪽/왼쪽 5방향을 순서대로 안내하며 측정한다 - 고개를 숙이거나 들면
+  # 눈을 떠도 EAR이 자연히 낮아지는데(눈꺼풀 투영이 눌림), 그걸 실제 눈감음과 구분하려면
+  # 이 사람이 각 각도에서 원래 EAR이 얼마인지 알아야 한다. 아래 값은 "방향당" 시간이라
+  # 전체 캘리브레이션은 이 값의 5배가 걸린다.
+  calibration_seconds: 5.0
+
+  # ---- 주행 속도 게이팅 (대시보드 백엔드 전용) ----
+  # 차량 속도 센서가 아직 없어서, 지금은 dashboard_server.py의 /api/speed로 값을 수동
+  # 주입한다(추후 실제 센서 연동 시 이 값을 센서가 채워주면 코드 변경 없이 그대로 동작).
+  # 이 값(km/h) 미만이면 "정차 중"으로 보고 졸음 판정 자체를 잠깐 멈춘다 - 주차/정차
+  # 중에는 굳이 졸음 경고를 낼 이유가 없기 때문.
+  speed_min_driving_kmh: 5.0
+
+# ---- 2단계: 데이터 파이프라인 ----
+# AIHub 651(abnormal_230303_add)의 라벨을 실제로 열어보니, 각 "scene"(하나의 상황 녹화)마다
+# 연속 비디오가 아니라 미리 골라둔 5장의 대표 프레임(IMG0001~0005)만 제공된다.
+# 그래서 시퀀스 길이는 fps 기반이 아니라 "scene당 5프레임" 고정이다.
+data:
+  scene_categories_csv: data/splits/scene_categories.csv  # scan_labels_streaming.py 결과
+  processed_dir: data/processed
+  splits_dir: data/splits
+  positive_category: 졸음운전
+  frames_per_scene: 5
+  neg_ratio: 1.0            # 졸음운전 1건당 그 외 카테고리를 몇 건 섞을지 (1.0 = 균형)
+  max_clips: null            # null = 조건에 맞는 전체 scene 사용. 정수를 넣으면 (졸음운전+비졸음) 총 scene 수를 그만큼만 사용 (데이터량 조절)
+  train_ratio: 0.8            # train/val 분할 비율
+
+# ---- 2단계: 모델/학습 ----
+model:
+  type: gru                 # gru 또는 lstm
+  input_size: 3               # [ear, mar, eye_closed_flag] (scene당 5프레임 각각)
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.3
+  num_classes: 2             # 0=그 외 이상행동, 1=졸음운전
+
+train:
+  epochs: 30
+  batch_size: 64
+  lr: 0.001
+  seed: 42
+  early_stop_patience: 6
+
+# ---- 3단계: 배포 ----
+export:
+  onnx_path: models/drowsy_gru.onnx
+  opset: 17

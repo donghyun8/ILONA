@@ -1,0 +1,36 @@
+{
+  "_note": "비전센서 졸음 단계별 고정 경고음. 어조 전용 참조 음성이 아직 없어 세 파일 모두 같은 낭독 톤이다(tone_applied=false). 어조 참조 음성이 확보되면 재생성 대상.",
+  "_source_profile": "child_6849 (AIHub_아동화자_6849)",
+  "_regenerate": "scripts/generate_level_alerts_temp.py 참고",
+  "level1_worried": {
+    "drowsiness_level": 1,
+    "condition": "졸음 징후 초기 감지",
+    "text": "아빠 졸리면 쉬었다 가요.",
+    "intended_tone": "걱정",
+    "file": "level1_worried.wav",
+    "duration_sec": 3.26,
+    "profile_id": "child_6849",
+    "tone_applied": false
+  },
+  "level2_whiny": {
+    "drowsiness_level": 2,
+    "condition": "경고 후에도 졸음 징후 개선 없음",
+    "text": "졸지 말고 쉬었다 가라니까!",
+    "intended_tone": "투정",
+    "file": "level2_whiny.wav",
+    "duration_sec": 2.98,
+    "profile_id": "child_6849",
+    "tone_applied": false
+  },
+  "level3_urgent": {
+    "drowsiness_level": 3,
+    "condition": "재차 경고 후에도 졸음 징후 개선 없음 (위급)",
+    "text": "아빠 눈떠! 눈떠!",
+    "intended_tone": "급박",
+    "file": "level3_urgent.wav",
+    "duration_sec": 2.24,
+    "profile_id": "child_6849",
+    "tone_applied": false,
+    "_note": "fragment_interval=0으로 합성. 조각 사이 간격을 없애 다급함을 살렸다."
+  }
+}

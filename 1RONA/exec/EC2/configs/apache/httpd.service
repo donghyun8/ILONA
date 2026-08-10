@@ -1,0 +1,14 @@
+[Unit]
+Description=The Apache HTTP Server
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/opt/httpd/bin/apachectl start
+ExecReload=/opt/httpd/bin/apachectl graceful
+ExecStop=/opt/httpd/bin/apachectl stop
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

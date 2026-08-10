@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 모든 도메인에 대해 사설 CA를 신뢰하도록 설정 (유동 IP 대응) -->
+    <base-config>
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- res/raw/ilona_local_ca.crt를 신뢰할 수 있는 CA로 등록 -->
+            <certificates src="@raw/ilona_local_ca" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+    </domain-config>
+</network-security-config>

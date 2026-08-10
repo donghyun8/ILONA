@@ -1,0 +1,36 @@
+# Functional minimum extracted from the current EC2 :8989 virtual host.
+# Replace the domain and certificate paths if the deployment host changes.
+
+<VirtualHost *:8989>
+    ServerName i15a403.p.ssafy.io
+
+    ErrorLog "logs/error_log"
+    CustomLog "logs/access_log" common
+
+    ProxyRequests Off
+    ProxyVia Off
+    ProxyPreserveHost On
+    AllowEncodedSlashes On
+
+    # This rule must remain above "ProxyPass /".
+    ProxyPass /ws ws://127.0.0.1:8988/ws
+    ProxyPassReverse /ws ws://127.0.0.1:8988/ws
+
+    ProxyPass / http://127.0.0.1:8988/ nocanon
+    ProxyPassReverse / http://127.0.0.1:8988/
+
+    SSLEngine on
+    SSLProxyEngine On
+    SSLProxyVerify none
+    SSLProxyCheckPeerCN off
+    SSLProxyCheckPeerName off
+    SSLProxyCheckPeerExpire off
+
+    SSLCertificateFile "/opt/httpd/cert/cert.pem"
+    SSLCertificateKeyFile "/opt/httpd/cert/privkey.pem"
+    SSLCertificateChainFile "/opt/httpd/cert/chain.pem"
+
+    RequestHeader set X-Forwarded-Proto "https"
+    RequestHeader set X-Forwarded-Port "8989"
+</VirtualHost>
+

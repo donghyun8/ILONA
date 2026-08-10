@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.restplace.place.mapper.PlaceUpsertMapper">
+
+    <resultMap id="placeUpsertOutcomeResultMap"
+               type="com.example.restplace.place.sync.PlaceUpsertOutcome">
+        <constructor>
+            <arg column="external_place_id" javaType="java.lang.String"/>
+            <arg column="inserted" javaType="_boolean"/>
+        </constructor>
+    </resultMap>
+
+    <select id="upsertBatch"
+            resultMap="placeUpsertOutcomeResultMap"
+            affectData="true"
+            flushCache="true">
+        INSERT INTO places (
+            source,
+            external_place_id,
+            name,
+            category,
+            geom,
+            highway_route_no,
+            highway_direction,
+            road_side_hint,
+            is_24_hours,
+            has_parking,
+            has_drive_through,
+            active
+        )
+        VALUES
+        <foreach collection="places"
+                 item="place"
+                 separator=",">
+            (
+                #{place.source},
+                #{place.externalPlaceId},
+                #{place.name},
+                #{place.category},
+                ST_SetSRID(
+                    ST_MakePoint(
+                        #{place.longitude},
+                        #{place.latitude}
+                    ),
+                    4326
+                )::geography,
+                #{place.highwayRouteNo},
+                #{place.highwayDirection},
+                #{place.roadSideHint},
+                #{place.open24Hours},
+                #{place.parkingAvailable},
+                #{place.driveThroughAvailable},
+                TRUE
+            )
+        </foreach>
+        ON CONFLICT (source, external_place_id)
+        DO UPDATE SET
+            name = EXCLUDED.name,
+            category = EXCLUDED.category,
+            geom = EXCLUDED.geom,
+            highway_route_no = EXCLUDED.highway_route_no,
+            highway_direction = EXCLUDED.highway_direction,
+            road_side_hint = EXCLUDED.road_side_hint,
+            is_24_hours = EXCLUDED.is_24_hours,
+            has_parking = EXCLUDED.has_parking,
+            has_drive_through = EXCLUDED.has_drive_through,
+            active = TRUE,
+            updated_at = NOW()
+        WHERE places.name IS DISTINCT FROM EXCLUDED.name
+           OR places.category IS DISTINCT FROM EXCLUDED.category
+           OR NOT ST_Equals(
+                places.geom::geometry,
+                EXCLUDED.geom::geometry
+           )
+           OR places.highway_route_no
+                IS DISTINCT FROM EXCLUDED.highway_route_no
+           OR places.highway_direction
+                IS DISTINCT FROM EXCLUDED.highway_direction
+           OR places.road_side_hint
+                IS DISTINCT FROM EXCLUDED.road_side_hint
+           OR places.is_24_hours
+                IS DISTINCT FROM EXCLUDED.is_24_hours
+           OR places.has_parking
+                IS DISTINCT FROM EXCLUDED.has_parking
+           OR places.has_drive_through
+                IS DISTINCT FROM EXCLUDED.has_drive_through
+           OR places.active IS DISTINCT FROM TRUE
+        RETURNING
+            external_place_id,
+            (xmax = 0) AS inserted
+    </select>
+</mapper>

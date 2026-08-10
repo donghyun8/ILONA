@@ -1,0 +1,30 @@
+{
+  "default_alert": {
+    "text": "졸음이 감지됐어요, 안전한 곳에 정차하세요",
+    "file": "default_alert.wav",
+    "duration_sec": 3.8,
+    "profile_id": "minjae",
+    "generated_at": "2026-07-27T16:44:00"
+  },
+  "mild_warning": {
+    "text": "졸음이 좀 느껴지는 것 같아, 창문 열고 환기 한번 해볼까?",
+    "file": "mild_warning.wav",
+    "duration_sec": 4.8,
+    "profile_id": "minjae",
+    "generated_at": "2026-07-27T16:44:02"
+  },
+  "rest_area_suggestion": {
+    "text": "졸음 감지됐어, 3km 앞 휴게소로 안내할게",
+    "file": "rest_area_suggestion.wav",
+    "duration_sec": 4.56,
+    "profile_id": "minjae",
+    "generated_at": "2026-07-27T16:44:04"
+  },
+  "urgent_warning": {
+    "text": "많이 졸려 보여, 지금 바로 안전한 곳에 정차해서 좀 쉬어야 해",
+    "file": "urgent_warning.wav",
+    "duration_sec": 5.48,
+    "profile_id": "minjae",
+    "generated_at": "2026-07-27T16:44:06"
+  }
+}

@@ -1,0 +1,36 @@
+# Raspberry Pi Pico(인형 스피커) USB CDC 고정 경로 + 권한.
+#
+# ttyACM 번호는 재부팅·재연결 순서에 따라 바뀌므로 코드에서 /dev/ttyACM0을
+# 하드코딩하지 않고 이 심볼릭 링크를 쓴다. src/orin/pico_audio.py의
+# DEVICE_CANDIDATES가 /dev/pico_audio를 가장 먼저 본다.
+#
+# MODE=0660 + GROUP=dialout으로 두고 사용자를 dialout에 넣는 것이 정석이지만,
+# 그러려면 재로그인이 필요하다. 시연 준비 중이라면 아래 설치 절차를 따르면
+# 재로그인 없이 바로 열 수 있다.
+#
+# 설치:
+#   sudo cp scripts/99-pico-audio.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --action=add --subsystem-match=tty
+#   ls -l /dev/pico_audio
+#
+# --action=add가 중요하다. udevadm trigger는 기본이 change 이벤트인데 SYMLINK는
+# add에서 만들어지므로, change로만 쏘면 규칙이 맞아도 링크가 생기지 않는다.
+# 규칙 자체를 검증할 때는 이렇게 본다 (DEVLINKS에 /dev/pico_audio가 보여야 한다):
+#   sudo udevadm test /sys/class/tty/ttyACM0 2>&1 | grep DEVLINKS
+#
+# 확인:
+#   curl -s http://127.0.0.1:8000/api/orin/pico | python3 -m json.tool
+#   curl -X POST "http://127.0.0.1:8000/api/orin/pico/test?level=1"
+#
+# 2e8a:0005 = Raspberry Pi Pico (MicroPython, USB CDC). 다른 펌웨어로 바꾸면
+# PID가 달라질 수 있으니 lsusb로 확인 후 수정한다.
+#
+# GROUP은 dialout이 아니라 audio다. 이유:
+#   - orin 사용자는 dialout에 없고, 넣더라도 재로그인해야 적용된다
+#   - orin은 audio/plugdev에는 이미 속해 있어 재로그인 없이 바로 열린다
+#   - TAG+="uaccess"만으로는 부족했다. 로컬 seat 세션 사용자에게만 ACL이 붙어서
+#     SSH(Remote=yes) 세션에는 적용되지 않았다 - 실측에서 user:gdm:rw-만 생겼다
+# dialout을 쓰고 싶으면 사용자를 넣고 완전히 재로그인해야 한다:
+#   sudo usermod -aG dialout $USER
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="0005", SYMLINK+="pico_audio", GROUP="audio", MODE="0660", TAG+="uaccess"

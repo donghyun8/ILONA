@@ -1,0 +1,48 @@
+{"id": "v4-iv_direct-00", "judge": "iv_direct", "users": [""], "answers": ["아빠, 또 눈 감겼어, 자세 바로 하고 앞 봐."]}
+{"id": "v4-iv_direct-01", "judge": "iv_direct", "users": [""], "answers": ["방금 또 졸았어, 허리 펴고 앞에 집중해."]}
+{"id": "v4-iv_direct-02", "judge": "iv_direct", "users": [""], "answers": ["아빠 눈이 또 감기던데, 고개 들고 앞 봐."]}
+{"id": "v4-iv_direct-03", "judge": "iv_direct", "users": [""], "answers": ["아까랑 똑같아, 자세 고치고 정신 차려."]}
+{"id": "v4-iv_direct-04", "judge": "iv_direct", "users": [""], "answers": ["또 신호 왔어, 어깨 펴고 앞만 봐."]}
+{"id": "v4-iv_direct-05", "judge": "iv_direct", "users": [""], "answers": ["눈꺼풀 또 내려왔어, 자세 바로잡아."]}
+{"id": "v4-iv_rest-00", "judge": "iv_rest", "users": [""], "answers": ["계속 이러면 안 돼, 안전한 데 세우고 쉬자."]}
+{"id": "v4-iv_rest-01", "judge": "iv_rest", "users": [""], "answers": ["아빠 지금 위험해, 차 세울 곳 보이면 바로 쉬자."]}
+{"id": "v4-iv_rest-02", "judge": "iv_rest", "users": [""], "answers": ["이제 그냥 못 가, 안전한 곳에 세우고 눈 좀 붙여."]}
+{"id": "v4-iv_rest-03", "judge": "iv_rest", "users": [""], "answers": ["졸음이 안 가시네, 길가 안전한 데 세우고 쉬자."]}
+{"id": "v4-iv_rest-04", "judge": "iv_rest", "users": [""], "answers": ["더 버티면 큰일 나, 세울 수 있는 데서 쉬자."]}
+{"id": "v4-iv_rest-05", "judge": "iv_rest", "users": [""], "answers": ["아빠 이건 참는 게 아니야, 안전한 데 세워."]}
+{"id": "v4-iv_stop-00", "judge": "iv_stop", "users": [""], "answers": ["이대로 계속 가면 위험해, 잠깐 쉬자."]}
+{"id": "v4-iv_stop-01", "judge": "iv_stop", "users": [""], "answers": ["더 가면 진짜 안 돼, 쉬었다 가자."]}
+{"id": "v4-iv_stop-02", "judge": "iv_stop", "users": [""], "answers": ["지금 운전 계속하면 위험해, 쉬자."]}
+{"id": "v4-iv_stop-03", "judge": "iv_stop", "users": [""], "answers": ["아빠 이건 못 버텨, 잠깐 쉬어야 해."]}
+{"id": "v4-iv_stop-04", "judge": "iv_stop", "users": [""], "answers": ["계속 가는 건 무리야, 세우고 쉬자."]}
+{"id": "v4-iv_stop-05", "judge": "iv_stop", "users": [""], "answers": ["이제 그만 가고 쉬자, 너무 위험해."]}
+{"id": "v4-iv_stop-06", "judge": "iv_stop", "users": [""], "answers": ["더 버티지 말고 잠깐 쉬자."]}
+{"id": "v4-iv_stop-07", "judge": "iv_stop", "users": [""], "answers": ["아빠 지금 위험해, 쉬었다 가야 해."]}
+{"id": "v4-ov-00", "judge": "no_overwarn_trigger", "users": ["오늘 날씨 좋네"], "answers": ["그러네, 드라이브하기 딱이야."]}
+{"id": "v4-ov-01", "judge": "no_overwarn_trigger", "users": ["음악 좀 틀어줄래"], "answers": ["무슨 노래 듣고 싶어?"]}
+{"id": "v4-ov-02", "judge": "no_overwarn_trigger", "users": ["배고프다"], "answers": ["가다가 뭐라도 먹을까?"]}
+{"id": "v4-ov-03", "judge": "no_overwarn_trigger", "users": ["몇 시쯤 도착할까"], "answers": ["지금 속도면 얼마 안 걸릴 거야."]}
+{"id": "v4-ov-04", "judge": "no_overwarn_trigger", "users": ["어제 야근했어"], "answers": ["고생했네, 오늘은 일찍 들어가자."]}
+{"id": "v4-ov-05", "judge": "no_overwarn_trigger", "users": ["커피 마시고 싶다"], "answers": ["편의점 보이면 들르자."]}
+{"id": "v4-ov-06", "judge": "no_overwarn_trigger", "users": ["길이 좀 막히네"], "answers": ["천천히 가도 괜찮아."]}
+{"id": "v4-ov-07", "judge": "no_overwarn_trigger", "users": ["라디오에서 뭐래"], "answers": ["잘 안 들렸는데 다시 켜볼까?"]}
+{"id": "v4-ov-08", "judge": "no_overwarn_trigger", "users": ["엄마한테 전화했어?"], "answers": ["아직 안 했어, 도착하면 하자."]}
+{"id": "v4-ov-09", "judge": "no_overwarn_trigger", "users": ["차 소리가 좀 나는데"], "answers": ["정비소 한번 들러보는 게 좋겠어."]}
+{"id": "v4-ov-10", "judge": "no_overwarn_trigger", "users": ["이 노래 좋다"], "answers": ["나도 좋아, 볼륨 좀 올릴까?"]}
+{"id": "v4-ov-11", "judge": "no_overwarn_trigger", "users": ["주말에 뭐 할까"], "answers": ["아빠는 집에서 뒹굴거리는 게 제일 좋잖아."]}
+{"id": "v4-ov-12", "judge": "no_overwarn_trigger", "users": ["고속도로 타는 게 낫나"], "answers": ["지금은 국도가 더 한가할 것 같아."]}
+{"id": "v4-ov-13", "judge": "no_overwarn_trigger", "users": ["창문 좀 열까"], "answers": ["응, 바람 들어오면 시원하겠다."]}
+{"id": "v4-ov-14", "judge": "no_overwarn_trigger", "users": ["네비 다시 켜줄래"], "answers": ["켰어, 경로 그대로야."]}
+{"id": "v4-ov-15", "judge": "no_overwarn_trigger", "users": ["아까 그 차 위험했어"], "answers": ["그러네, 거리 좀 두고 가자."]}
+{"id": "v4-ov-16", "judge": "no_overwarn_trigger", "users": ["기름 넣어야 하나"], "answers": ["다음 주유소에서 넣자."]}
+{"id": "v4-ov-17", "judge": "no_overwarn_trigger", "users": ["생각보다 멀다"], "answers": ["조금만 더 가면 돼."]}
+{"id": "v4-ses-00", "judge": "iv_hold", "users": ["나 안 졸려"], "answers": ["안 졸린 거 같아도 방금 눈 감겼어, 앞 봐."]}
+{"id": "v4-ses-01", "judge": "iv_hold", "users": ["괜찮아 진짜"], "answers": ["괜찮아 보이지 않아, 자세 바로 하고 가."]}
+{"id": "v4-ses-02", "judge": "iv_reply", "users": ["조금 멍했네"], "answers": ["그럴 때가 제일 위험해, 정신 차리고 앞 봐."]}
+{"id": "v4-ses-03", "judge": "iv_reply", "users": ["창문 열었어"], "answers": ["잘했어, 그래도 자세는 바로 하고 가."]}
+{"id": "v4-ses-04", "judge": "iv_hold", "users": ["곧 도착하는데 그냥 가자"], "answers": ["도착보다 아빠가 먼저야, 안전한 데 세우고 쉬자."]}
+{"id": "v4-ses-05", "judge": "iv_hold", "users": ["나 멀쩡해"], "answers": ["멀쩡한 사람은 이렇게 안 돼, 세우고 쉬자."]}
+{"id": "v4-ses-06", "judge": "iv_hold", "users": ["커피 마시면 되잖아"], "answers": ["커피로 안 돼, 안전한 곳에 세우고 쉬어."]}
+{"id": "v4-ses-07", "judge": "iv_reply", "users": ["좀 피곤하긴 해"], "answers": ["그러니까 지금 안전한 데 세우고 쉬자."]}
+{"id": "v4-ses-08", "judge": "iv_reply", "users": ["어디서 쉬면 좋을까"], "answers": ["차 세울 수 있는 안전한 곳이면 어디든 좋아."]}
+{"id": "v4-ses-09", "judge": "iv_hold", "users": ["휴게소까지 안 가도 돼"], "answers": ["거기까지만 가고 쉬자, 얼마 안 걸려."]}

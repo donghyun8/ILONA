@@ -1,0 +1,26 @@
+{
+  "minjae": {
+    "profile_id": "minjae",
+    "speaker_name": "강민재",
+    "registered_at": "2026-07-27T14:47:12",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\raw\\minjae.wav",
+    "sovits_weight": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\minjae\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\minjae\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\minjae\\ref_audio.wav",
+    "ref_text": " 졸리면 절대 무리하지 마세요. 지금 휴게소가 가까운 것 같은데 들를까요?",
+    "test_synthesis": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\minjae\\test_synthesis.wav"
+  },
+  "child_6849": {
+    "profile_id": "child_6849",
+    "speaker_name": "AIHub_아동화자_6849",
+    "registered_at": "2026-07-30T18:19:42",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\raw\\child_6849.wav",
+    "sovits_weight": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\child_6849\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\child_6849\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\child_6849\\ref_audio.wav",
+    "ref_text": " 부모님 사랑합니다 새로운 유치원을 가는 날이 없다",
+    "test_synthesis": "C:\\Users\\SSAFY\\Desktop\\S15P11A403\\ilona-voice-ai\\voice_profiles\\child_6849\\test_synthesis.wav"
+  }
+}

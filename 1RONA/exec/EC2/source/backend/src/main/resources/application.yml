@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: restplace
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:restplace}
+    username: ${DB_USERNAME:restplace}
+    password: ${DB_PASSWORD:}
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+mybatis:
+  mapper-locations: classpath*:mapper/**/*.xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  recommendation:
+    max-results: ${APP_RECOMMENDATION_MAX_RESULTS:3}
+    prewarm:
+      enabled: ${APP_RECOMMENDATION_PREWARM_ENABLED:true}
+      interval: ${APP_RECOMMENDATION_PREWARM_INTERVAL:30s}
+      snapshot-max-age: ${APP_RECOMMENDATION_PREWARM_SNAPSHOT_MAX_AGE:35s}
+      rate-limited-backoff: ${APP_RECOMMENDATION_PREWARM_RATE_LIMITED_BACKOFF:5m}
+      auth-failure-backoff: ${APP_RECOMMENDATION_PREWARM_AUTH_FAILURE_BACKOFF:30m}
+  routing:
+    kakao:
+      base-url: ${KAKAO_MOBILITY_BASE_URL:https://apis-navi.kakaomobility.com}
+      rest-api-key: ${KAKAO_MOBILITY_REST_API_KEY:}
+      connect-timeout: ${KAKAO_MOBILITY_CONNECT_TIMEOUT:3s}
+      read-timeout: ${KAKAO_MOBILITY_READ_TIMEOUT:8s}
+      max-destinations: ${KAKAO_MOBILITY_MAX_DESTINATIONS:5}
+      radius-meters: ${KAKAO_MOBILITY_RADIUS_METERS:10000}
+      priority: ${KAKAO_MOBILITY_PRIORITY:TIME}
+  candidate-selection:
+    search-radius-meters: ${APP_CANDIDATE_SEARCH_RADIUS_METERS:20000.0}
+    search-limit: ${APP_CANDIDATE_SEARCH_LIMIT:100}
+    routing-candidate-limit: ${APP_ROUTING_CANDIDATE_LIMIT:15}
+    distance-weight: ${APP_CANDIDATE_DISTANCE_WEIGHT:30.0}
+    direction-weight: ${APP_CANDIDATE_DIRECTION_WEIGHT:20.0}
+    min-bearing-distance-meters: ${APP_CANDIDATE_MIN_BEARING_DISTANCE_METERS:1.0}
+    type-scores:
+      DROWSINESS_SHELTER: ${APP_TYPE_SCORE_DROWSINESS_SHELTER:50.0}
+      REST_AREA: ${APP_TYPE_SCORE_REST_AREA:45.0}
+      PARKING: ${APP_TYPE_SCORE_PARKING:30.0}
+      CAFE: ${APP_TYPE_SCORE_CAFE:15.0}
+      CONVENIENCE_STORE: ${APP_TYPE_SCORE_CONVENIENCE_STORE:10.0}
+  external:
+    korea-expressway:
+      base-url: ${KOREA_EXPRESSWAY_API_BASE_URL:https://data.ex.co.kr}
+      api-key: ${KOREA_EXPRESSWAY_API_KEY:}
+      connect-timeout: ${KOREA_EXPRESSWAY_CONNECT_TIMEOUT:3s}
+      read-timeout: ${KOREA_EXPRESSWAY_READ_TIMEOUT:10s}
+      page-size: ${KOREA_EXPRESSWAY_PAGE_SIZE:100}
+      max-pages: ${KOREA_EXPRESSWAY_MAX_PAGES:100}
+      max-retries: ${KOREA_EXPRESSWAY_MAX_RETRIES:2}
+      retry-backoff: ${KOREA_EXPRESSWAY_RETRY_BACKOFF:200ms}
+      batch-size: ${KOREA_EXPRESSWAY_BATCH_SIZE:200}
+      sync-enabled: ${KOREA_EXPRESSWAY_SYNC_ENABLED:false}
+  gps:
+    buffer-size: ${APP_GPS_BUFFER_SIZE:15}
+    max-age: ${APP_GPS_MAX_AGE:15s}
+    max-accuracy-meters: ${APP_GPS_MAX_ACCURACY_METERS:50.0}
+    max-speed-meters-per-second: ${APP_GPS_MAX_SPEED_METERS_PER_SECOND:55.5556}
+    min-bearing-displacement-meters: ${APP_GPS_MIN_BEARING_DISPLACEMENT_METERS:20.0}
+    max-segment-duration: ${APP_GPS_MAX_SEGMENT_DURATION:10s}
+    stationary-speed-threshold-meters-per-second: ${APP_GPS_STATIONARY_SPEED_THRESHOLD_MPS:1.0}
+    stationary-distance-threshold-meters: ${APP_GPS_STATIONARY_DISTANCE_THRESHOLD_METERS:5.0}
+    min-valid-points: ${APP_GPS_MIN_VALID_POINTS:5}
+    min-observation-duration: ${APP_GPS_MIN_OBSERVATION_DURATION:4s}

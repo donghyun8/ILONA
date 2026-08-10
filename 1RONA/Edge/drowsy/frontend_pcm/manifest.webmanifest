@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "ILONA 운전자 안전 보조",
+  "short_name": "ILONA",
+  "description": "졸음 감지, 경고 및 음성 대화를 제공하는 운전자 안전 보조 서비스",
+  "lang": "ko-KR",
+  "start_url": "/calibration?source=pwa-v2",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#09111f",
+  "theme_color": "#09111f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+param(
+    [string]$TunnelScript = "C:\tunnel\tunnel.ps1",
+    [string]$TaskName = "S2S-Tunnel"
+)
+
+if (-not (Test-Path -LiteralPath $TunnelScript)) {
+    throw "Tunnel script not found: $TunnelScript"
+}
+
+$argument = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$TunnelScript`""
+$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $argument
+$trigger = New-ScheduledTaskTrigger -AtLogOn
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+
+Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Force
+

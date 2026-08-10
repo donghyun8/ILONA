@@ -1,0 +1,23 @@
+{
+  "_comment": [
+    "개발용 실행 설정 템플릿 — ilona-voice-ai/.claude/launch.json 으로 복사해 쓴다.",
+    "",
+    "운영 기동은 이 파일이 아니라 scripts/start-server.ps1 을 쓴다.",
+    "그 스크립트가 .env 를 읽어 환경변수로 주입하기 때문이다 —",
+    "uvicorn 을 직접 띄우면 .env 가 무시된다(server/config.py 가 dotenv 를 안 쓴다).",
+    "",
+    "port 는 ILONA_WS_PORT 와 같아야 한다."
+  ],
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "voice-server",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "scripts/start-server.ps1"
+      ],
+      "port": 8000
+    }
+  ]
+}

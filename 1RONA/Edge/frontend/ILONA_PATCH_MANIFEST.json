@@ -1,0 +1,34 @@
+{
+  "patch": "orin_bridge_and_rest_area_v1",
+  "bundle": "assets/index-CbDPYPeH.js",
+  "original_sha256": "2db331271664c77e45818f05b23258735065c1e2c37eb0c9db60f391cb52c928",
+  "patched_sha256": "a1d8eb8d598a9e458ee1ebf4253e06189d60e0a67f085787a12a90fc056d14d3",
+  "backend_replacements": 1,
+  "modal_replacements": 1,
+  "rest_place_copy_replacements": 3,
+  "calibration_runtime_sync": {
+    "bundle": "assets/CalibrationView-PTITdjvY.js",
+    "original_sha256": "21ffb250b4368dae1cac5608cf7122e298204c8a71b88b3e8bdd8e6607e14d87",
+    "patched_sha256": "b5f2a98a11aa902d2f40d0334ef3c34e22ceccaeeea832fb2902f17a01553195",
+    "calibration_runtime_sync_replacements": 0,
+    "calibration_guide_replacements": 2
+  },
+  "manual_rest_area_test_only": {
+    "bundle": "assets/index-CbDPYPeH.js",
+    "original_sha256": "a1d8eb8d598a9e458ee1ebf4253e06189d60e0a67f085787a12a90fc056d14d3",
+    "patched_sha256": "223753fa0761bda553f60e98c6a98fad9672a2c2101e2086a2114c71b262fb60",
+    "auto_rest_area_replacements": 1
+  },
+  "alert_popup_lifecycle": {
+    "bundle": "assets/index-CbDPYPeH.js",
+    "original_sha256": "223753fa0761bda553f60e98c6a98fad9672a2c2101e2086a2114c71b262fb60",
+    "patched_sha256": "8f73adf8ac74e2b2a02d82fd81b5a7fd0504bc6f5944d351c2d13af7fdc9704b",
+    "alert_popup_lifecycle_replacements": 1
+  },
+  "accepted_level_alert_source": {
+    "bundle": "assets/index-CbDPYPeH.js",
+    "original_sha256": "8f73adf8ac74e2b2a02d82fd81b5a7fd0504bc6f5944d351c2d13af7fdc9704b",
+    "patched_sha256": "417b0010fcfe5acac11ce87820d5b38efd1c839294178b1984710e3339e1aa2f",
+    "description": "팝업 위험도는 detector 프레임값이 아니라 control.accepted_level을 사용"
+  }
+}

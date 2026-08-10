@@ -1,0 +1,35 @@
+param(
+    [string]$KeyPath = "C:\keys\EC2.pem",
+    [string]$Ec2Address = "13.124.158.105",
+    [string]$Ec2User = "ubuntu",
+    [int]$RemotePort = 8988,
+    [int]$LocalPort = 8000
+)
+
+$ErrorActionPreference = "Stop"
+
+if (-not (Test-Path -LiteralPath $KeyPath)) {
+    throw "SSH private key not found: $KeyPath"
+}
+
+while ($true) {
+    $startedAt = Get-Date -Format s
+    Write-Host "[$startedAt] Connecting reverse SSH tunnel..."
+
+    $sshArguments = @(
+        "-N",
+        "-R", "${RemotePort}:127.0.0.1:${LocalPort}",
+        "-i", $KeyPath,
+        "-o", "ServerAliveInterval=30",
+        "-o", "ServerAliveCountMax=3",
+        "-o", "ExitOnForwardFailure=yes",
+        "-o", "StrictHostKeyChecking=accept-new",
+        "$Ec2User@$Ec2Address"
+    )
+    & ssh.exe @sshArguments
+
+    $exitCode = $LASTEXITCODE
+    Write-Host "[$(Get-Date -Format s)] Tunnel stopped (exit=$exitCode). Retrying in 5 seconds."
+    Start-Sleep -Seconds 5
+}
+

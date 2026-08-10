@@ -1,0 +1,14 @@
+.git
+.gitattributes
+.gitignore
+.idea
+.vscode
+.project
+.classpath
+.settings
+target
+.env
+.env.*
+*.iml
+*.log
+docs

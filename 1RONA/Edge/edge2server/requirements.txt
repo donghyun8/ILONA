@@ -1,0 +1,13 @@
+# S2S 엣지 캡처 의존성 — CPU 전용, GPU/torch 불필요
+#
+# sounddevice  : PortAudio 기반 마이크 입력
+# openwakeword : 시동어 감지 (계정/키 불필요, Apache-2.0)
+# onnxruntime  : silero-VAD ONNX 실행 (openwakeword도 사용)
+# numpy        : 오디오 버퍼 처리
+#
+# 버전을 고정하지 않아 젯슨(arm64)에서 사용 가능한 wheel을 자동으로 받는다.
+# 재현성이 필요하면 `pip freeze`로 고정한다.
+sounddevice
+openwakeword
+onnxruntime
+numpy

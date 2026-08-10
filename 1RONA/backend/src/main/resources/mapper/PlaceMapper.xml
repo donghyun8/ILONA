@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.restplace.place.mapper.PlaceMapper">
+
+    <resultMap id="nearbyPlaceResultMap"
+               type="com.example.restplace.place.query.NearbyPlace">
+        <constructor>
+            <idArg column="id" javaType="_long"/>
+            <arg column="source" javaType="java.lang.String"/>
+            <arg column="external_place_id" javaType="java.lang.String"/>
+            <arg column="name" javaType="java.lang.String"/>
+            <arg column="category"
+                 javaType="com.example.restplace.place.domain.PlaceCategory"/>
+            <arg column="latitude" javaType="_double"/>
+            <arg column="longitude" javaType="_double"/>
+            <arg column="highway_route_no" javaType="java.lang.String"/>
+            <arg column="highway_direction" javaType="java.lang.String"/>
+            <arg column="road_side_hint" javaType="java.lang.String"/>
+            <arg column="open_24_hours" javaType="_boolean"/>
+            <arg column="parking_available" javaType="_boolean"/>
+            <arg column="drive_through_available" javaType="_boolean"/>
+            <arg column="active" javaType="_boolean"/>
+            <arg column="created_at" javaType="java.time.Instant"/>
+            <arg column="updated_at" javaType="java.time.Instant"/>
+            <arg column="distance_meters" javaType="_double"/>
+        </constructor>
+    </resultMap>
+
+    <select id="findNearby"
+            resultMap="nearbyPlaceResultMap">
+        WITH origin AS (
+            SELECT ST_SetSRID(
+                ST_MakePoint(
+                    #{condition.longitude},
+                    #{condition.latitude}
+                ),
+                4326
+            )::geography AS point
+        )
+        SELECT
+            p.id,
+            p.source,
+            p.external_place_id,
+            p.name,
+            p.category,
+            ST_Y(p.geom::geometry) AS latitude,
+            ST_X(p.geom::geometry) AS longitude,
+            p.highway_route_no,
+            p.highway_direction,
+            p.road_side_hint,
+            p.is_24_hours AS open_24_hours,
+            p.has_parking AS parking_available,
+            p.has_drive_through AS drive_through_available,
+            p.active,
+            p.created_at,
+            p.updated_at,
+            ST_Distance(p.geom, origin.point) AS distance_meters
+        FROM places p
+        JOIN place_types pt
+          ON pt.code = p.category
+         AND pt.active = TRUE
+        CROSS JOIN origin
+        WHERE p.active = TRUE
+          AND ST_DWithin(
+              p.geom,
+              origin.point,
+              #{condition.radiusMeters}
+          )
+        <if test="condition.categories != null and !condition.categories.isEmpty()">
+          AND p.category IN
+          <foreach collection="condition.categories"
+                   item="category"
+                   open="("
+                   separator=","
+                   close=")">
+              #{category}
+          </foreach>
+        </if>
+        ORDER BY
+            distance_meters ASC,
+            p.id ASC
+        LIMIT #{condition.limit}
+    </select>
+</mapper>

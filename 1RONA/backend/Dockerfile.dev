@@ -1,0 +1,17 @@
+FROM eclipse-temurin:21-jdk
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
+
+RUN chmod +x mvnw \
+    && ./mvnw -B dependency:go-offline
+
+EXPOSE 8080 5005
+
+CMD ["./mvnw", "spring-boot:run"]

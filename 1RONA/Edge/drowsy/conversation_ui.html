@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>ILONA 연속 대화</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#09111f; color:#eef5ff; }
+    main { width:min(92vw,520px); padding:28px; border:1px solid #29405f; border-radius:28px; background:#111d2e; box-shadow:0 20px 60px #0008; }
+    h1 { margin:0 0 8px; } .sub { color:#9eb1ca; margin:0 0 24px; }
+    #state { padding:20px; border-radius:18px; background:#17263b; font-size:1.15rem; font-weight:700; }
+    #detail { min-height:3em; color:#b7c8dc; line-height:1.5; }
+    button { width:100%; padding:18px; border:0; border-radius:16px; font-size:1.05rem; font-weight:800; cursor:pointer; background:#4b8dff; color:white; }
+    button.stop { background:#d65353; } button:disabled { opacity:.5; }
+    .context { margin:18px 0; padding:16px; border:1px solid #29405f; border-radius:16px; background:#0c1726; }
+    .context label { display:block; margin-bottom:8px; color:#b7c8dc; font-weight:700; }
+    select { width:100%; padding:13px; border:1px solid #395474; border-radius:12px; background:#17263b; color:#eef5ff; font-size:1rem; }
+    #applyContext { margin-top:10px; padding:12px; background:#2d654f; }
+    #contextPreview { margin:10px 0 0; color:#8fa4bd; font-size:.82rem; line-height:1.45; white-space:pre-wrap; }
+    dl { display:grid; grid-template-columns:auto 1fr; gap:8px 14px; font-size:.9rem; }
+    dt { color:#8fa4bd; } dd { margin:0; text-align:right; overflow-wrap:anywhere; }
+    a { color:#8fbdff; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>연속 음성 대화</h1>
+  <p class="sub">내가 말하면 답하고, 답변이 끝나면 자동으로 다음 말을 듣습니다.</p>
+  <div id="state">준비됨</div>
+  <p id="detail">아래 버튼을 누르고 바로 말씀하세요.</p>
+  <section class="context">
+    <label for="contextPreset">음성 모델에 보낼 졸음 정보</label>
+    <select id="contextPreset">
+      <option value="live">실시간 Orin 감지값</option>
+      <option value="normal">Level 0 · 정상</option>
+      <option value="level1">Level 1 · 하품/초기 졸음</option>
+      <option value="level2">Level 2 · 높은 PERCLOS</option>
+      <option value="level3">Level 3 · 장시간 눈 감김</option>
+      <option value="recovery">경고 후 회복 관찰 중</option>
+    </select>
+    <button id="applyContext" type="button">졸음 정보 적용</button>
+    <p id="contextPreview">실시간 카메라·상태머신 값을 매 턴 전송합니다.</p>
+  </section>
+  <button id="toggle">대화 시작</button>
+  <dl>
+    <dt>세션</dt><dd id="session">-</dd>
+    <dt>현재 턴</dt><dd id="turn">-</dd>
+    <dt>휴대폰 재생</dt><dd id="playback">연결 중</dd>
+    <dt>최근 지연</dt><dd id="latency">-</dd>
+    <dt>로그</dt><dd id="log">-</dd>
+  </dl>
+  <a href="/test">기존 테스트 화면으로 돌아가기</a>
+</main>
+<script type="module" src="/pcm-stream-bootstrap.js?v=20260805-listen-cue-v1"></script>
+<script type="module" src="/pwa-bootstrap.js?v=20260803-pwa-v1"></script>
+<script>
+const $ = id => document.getElementById(id);
+let enabled = false, audioContext = null, audioSocket = null, stateSocket = null;
+let metadata = null, queue = [], playing = false;
+let contextSelectionTouched = false;
+
+const contextPresets = {
+  normal:{model_level:0,accepted_level:0,risk_level:0,drowsy:false,drowsy_ratio:0.05,perclos:0.08,eye_closed_duration_sec:0,yawning:false,nod_active:false,face_found:true,recovery_state:"IDLE",reasons:[]},
+  level1:{model_level:1,accepted_level:1,risk_level:1,drowsy:true,drowsy_ratio:0.35,perclos:0.22,eye_closed_duration_sec:0.6,yawning:true,nod_active:false,face_found:true,recovery_state:"IDLE",reasons:["yawning","early_drowsiness"]},
+  level2:{model_level:2,accepted_level:2,risk_level:2,drowsy:true,drowsy_ratio:0.68,perclos:0.48,eye_closed_duration_sec:1.8,yawning:true,nod_active:true,face_found:true,recovery_state:"IDLE",reasons:["perclos_high","nod_detected"]},
+  level3:{model_level:3,accepted_level:3,risk_level:3,drowsy:true,drowsy_ratio:0.9,perclos:0.72,eye_closed_duration_sec:3.4,yawning:false,nod_active:true,face_found:true,recovery_state:"NOT_RECOVERED",reasons:["eye_closed_3s","critical_drowsiness"]},
+  recovery:{model_level:1,accepted_level:2,risk_level:2,drowsy:false,drowsy_ratio:0.24,perclos:0.18,eye_closed_duration_sec:0.1,yawning:false,nod_active:false,face_found:true,recovery_state:"OBSERVING",reasons:["post_warning_observe"]}
+};
+function selectedContext() {
+  const name=$("contextPreset").value;
+  return name==="live"
+    ? null
+    : {...contextPresets[name],test_preset:name};
+}
+function renderContextPreview(context, mode) {
+  $("contextPreview").textContent=mode==="live" || !context
+    ? "실시간 카메라·상태머신 값을 매 턴 전송합니다."
+    : `전송값: accepted Level ${context.accepted_level}, model Level ${context.model_level}, PERCLOS ${context.perclos}, 회복 ${context.recovery_state}`;
+}
+async function applyContext() {
+  $("applyContext").disabled=true;
+  try {
+    const context=selectedContext();
+    const response=await fetch("/api/orin/conversation/context",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({drowsiness_context:context})
+    });
+    const body=await response.json();
+    if(!response.ok || body.ok===false) throw new Error(body.detail||"설정 실패");
+    contextSelectionTouched=false;
+    renderContextPreview(context, context ? "test_override" : "live");
+    $("detail").textContent=enabled
+      ? "설정 완료: 다음 발화부터 음성 서버에 함께 전송됩니다."
+      : "설정 완료: 대화를 시작하면 음성 서버에 함께 전송됩니다.";
+  } catch(error) { $("detail").textContent=String(error); }
+  finally { $("applyContext").disabled=false; }
+}
+
+function ws(path) { return `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}${path}`; }
+function sendLifecycle(type, item, extra={}) {
+  if (stateSocket?.readyState === WebSocket.OPEN) stateSocket.send(JSON.stringify({
+    type, event_id:item.event_id, kind:item.kind, trace_id:item.trace_id, interrupted:false, ...extra
+  }));
+}
+async function playNext() {
+  if (playing || !queue.length || !audioContext) return;
+  playing = true;
+  const item = queue.shift(), decodeStart = performance.now();
+  try {
+    const buffer = await audioContext.decodeAudioData(item.data.slice(0));
+    const decoded = performance.now(), queueWait = decodeStart - item.receivedAt;
+    sendLifecycle("audio_decoded", item, {phone_queue_wait_ms:queueWait, phone_decode_ms:decoded-decodeStart});
+    const source = audioContext.createBufferSource();
+    source.buffer = buffer; source.connect(audioContext.destination);
+    source.onended = () => { playing=false; sendLifecycle("audio_ended", item); playNext(); };
+    source.start();
+    sendLifecycle("audio_ack", item, {
+      phone_queue_wait_ms:queueWait,
+      phone_decode_ms:decoded-decodeStart,
+      phone_received_to_play_start_ms:performance.now()-item.receivedAt
+    });
+    $("state").textContent = "답변 재생 중";
+  } catch (error) {
+    playing=false; $("detail").textContent=`오디오 재생 실패: ${error}`; playNext();
+  }
+}
+function connectState() {
+  stateSocket = new WebSocket(ws("/ws/orin"));
+  stateSocket.onmessage = event => {
+    const message = JSON.parse(event.data);
+    if (message.type === "event") {
+      const type = message.event?.type || "";
+      const labels = {
+        conversation_listen_started:"지금 말씀하세요",
+        voice_recording_started:"듣는 중",
+        voice_utterance_captured:"서버 처리 중",
+        voice_server_request_started:"서버 처리 중",
+        phone_audio_started:"답변 재생 중",
+        conversation_stopped:"대화 종료"
+      };
+      if (type === "conversation_reply_timeout") {
+        // 상태 라벨은 0.15초 뒤 재청취(listen_started)가 덮어쓰므로,
+        // 타임아웃 설명은 detail 줄에 남겨 사용자가 읽을 수 있게 한다.
+        // 2단계는 서버가 응답을 시작해놓고 오디오를 못 보낸 경우다 - 원인이
+        // 달라 문구도 구분한다.
+        const waited = Math.round(message.event.waited_sec || 0);
+        if (message.event.stage === 2) {
+          $("state").textContent = "응답 끊김";
+          $("detail").textContent =
+            `답변이 시작됐지만 음성이 ${waited}초 안에 도착하지 않았습니다. ` +
+            "서버 연결이 불안정합니다. 한 번 더 말씀해주세요.";
+        } else {
+          $("state").textContent = "응답 시간 초과";
+          $("detail").textContent =
+            `서버 응답이 ${waited}초 안에 오지 않아 ` +
+            "다시 듣기로 돌아갑니다. 한 번 더 말씀해주세요.";
+        }
+      } else if (type === "conversation_listen_started"
+                 && message.event.source === "reply_timeout_retry") {
+        $("state").textContent = labels[type];
+        // detail 의 타임아웃 설명은 지우지 않는다.
+      } else if (labels[type]) {
+        $("state").textContent = labels[type];
+        if (type === "voice_utterance_captured") $("detail").textContent = "";
+      }
+    }
+  };
+  stateSocket.onclose = () => setTimeout(connectState, 1200);
+}
+function connectAudio() {
+  audioSocket = new WebSocket(ws("/ws/audio")); audioSocket.binaryType="arraybuffer";
+  audioSocket.onmessage = event => {
+    if (typeof event.data === "string") {
+      const m=JSON.parse(event.data);
+      if (m.type==="voice_audio") metadata=m;
+      return;
+    }
+    const item={...metadata,data:event.data,receivedAt:performance.now()};
+    metadata=null; sendLifecycle("audio_received", item); queue.push(item); playNext();
+  };
+  audioSocket.onclose = () => setTimeout(connectAudio, 1200);
+}
+async function refresh() {
+  try {
+    const data=await fetch("/api/orin/status",{cache:"no-store"}).then(r=>r.json());
+    const c=data.conversation||{}, l=c.last_completed?.latency?.stages_ms;
+    enabled=!!c.enabled; $("toggle").textContent=enabled?"대화 종료":"대화 시작";
+    $("toggle").className=enabled?"stop":"";
+    $("session").textContent=c.session_id||"-"; $("turn").textContent=c.turn_index||"-";
+    $("log").textContent=c.log_path||"-";
+    $("latency").textContent=l?.last_voice_to_phone_play_start_ack ? `${Math.round(l.last_voice_to_phone_play_start_ack)} ms` : "-";
+    if(!contextSelectionTouched && c.drowsiness_context_mode==="test_override" && c.drowsiness_context) {
+      if(c.drowsiness_context.test_preset) {
+        $("contextPreset").value=c.drowsiness_context.test_preset;
+      }
+      renderContextPreview(c.drowsiness_context, c.drowsiness_context_mode);
+    }
+    const pcm=window.__ilonaPcmStream;
+    const connected=pcm?.socket?.readyState===WebSocket.OPEN;
+    $("playback").textContent=connected
+      ? `${pcm.audioMode||"초기화 대기"}${pcm.lastError?" (호환 모드)":""}`
+      : "PCM 연결 중";
+  } catch {}
+}
+$("toggle").onclick = async () => {
+  $("toggle").disabled=true;
+  try {
+    audioContext ||= new AudioContext(); await audioContext.resume();
+    const target=!enabled;
+    const response=await fetch("/api/orin/conversation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({enabled:target})});
+    const body=await response.json(); if(!response.ok || body.ok===false) throw new Error(body.reason||"요청 실패");
+    enabled=target; $("state").textContent=enabled?"지금 말씀하세요":"대화 종료";
+    $("detail").textContent=enabled?"답변이 끝나면 다음 턴이 자동으로 시작됩니다.":"다시 시작하려면 버튼을 누르세요.";
+  } catch(error) { $("detail").textContent=String(error); }
+  finally { $("toggle").disabled=false; refresh(); }
+};
+$("applyContext").onclick=applyContext;
+$("contextPreset").onchange=()=>{
+  contextSelectionTouched=true;
+  renderContextPreview(
+    selectedContext(),
+    $("contextPreset").value==="live" ? "live" : "test_override"
+  );
+};
+connectState(); connectAudio(); refresh(); setInterval(refresh,1000);
+</script>
+</body>
+</html>

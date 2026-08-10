@@ -1,0 +1,8 @@
+services:
+  app-dev:
+    command:
+      - ./mvnw
+      - spring-boot:run
+      - -Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=${DEBUG_SUSPEND:-n},address=*:5005
+    ports:
+      - "${DEBUG_PORT:-5005}:5005"
