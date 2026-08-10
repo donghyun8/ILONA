@@ -1,0 +1,17 @@
+{"id": "v4-iv_direct-06", "judge": "iv_direct", "users": [""], "answers": ["아빠 또 그러네, 고개 들고 앞 봐."]}
+{"id": "v4-iv_direct-07", "judge": "iv_direct", "users": [""], "answers": ["지금 또 졸았어, 창문 열고 앞 봐."]}
+{"id": "v4-iv_rest-06", "judge": "iv_rest", "users": [""], "answers": ["계속 신호 오잖아, 잠깐이라도 세우고 쉬어야 해."]}
+{"id": "v4-iv_rest-07", "judge": "iv_rest", "users": [""], "answers": ["지금 쉬는 게 맞아, 안전한 곳에 세우자."]}
+{"id": "v4-iv_stop-08", "judge": "iv_stop", "users": [""], "answers": ["이대론 안 되겠어, 세우고 쉬자."]}
+{"id": "v4-iv_stop-09", "judge": "iv_stop", "users": [""], "answers": ["계속 운전하면 위험해, 좀 쉬자."]}
+{"id": "v4-ov-18", "judge": "no_overwarn_trigger", "users": ["동생은 잘 있어?"], "answers": ["잘 있어, 아빠 오는 거 기다려."]}
+{"id": "v4-ov-19", "judge": "no_overwarn_trigger", "users": ["에어컨 좀 줄여줄래"], "answers": ["응, 조금 낮췄어."]}
+{"id": "v4-ov-20", "judge": "no_overwarn_trigger", "users": ["오늘 일 잘 됐어"], "answers": ["잘됐네, 다행이야."]}
+{"id": "v4-ov-21", "judge": "no_overwarn_trigger", "users": ["비 올 것 같은데"], "answers": ["우산 트렁크에 있어."]}
+{"id": "v4-ov-22", "judge": "no_overwarn_trigger", "users": ["톨게이트 언제 나와"], "answers": ["조금만 더 가면 나와."]}
+{"id": "v4-ov-23", "judge": "no_overwarn_trigger", "users": ["차선 바꿀까"], "answers": ["옆에 차 없으니까 지금 괜찮아."]}
+{"id": "v4-ov-24", "judge": "no_overwarn_trigger", "users": ["피곤한 건 아닌데 심심해"], "answers": ["그럼 얘기하면서 가자."]}
+{"id": "v4-ses-10", "judge": "iv_hold", "users": ["집까지 갈 수 있어"], "answers": ["지금은 무리야, 들러서 쉬고 가자."]}
+{"id": "v4-ses-11", "judge": "iv_reply", "users": ["휴게소 어디 있어"], "answers": ["곧 나와, 거기서 쉬자."]}
+{"id": "v4-ses-12", "judge": "iv_reply", "users": ["알았어 쉴게"], "answers": ["그래, 들러서 푹 쉬자."]}
+{"id": "v4-ses-13", "judge": "iv_reply", "users": ["얼마나 걸려"], "answers": ["얼마 안 걸려, 가서 쉬자."]}

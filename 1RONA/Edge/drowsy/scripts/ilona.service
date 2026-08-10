@@ -1,0 +1,45 @@
+# ILONA 부팅 자동 기동.
+#
+# 왜 필요한가: 2026-08-08 12:53 보드 재부팅 후 아무것도 안 떠 있었다 —
+# 기동은 전부 수동(~/start_ilona.sh)이었고, 현장에 SSH 콘솔(노트북)이 없으면
+# 올릴 방법이 없다. 이 유닛이 있으면 전원만 꽂으면 뜬다.
+#
+# 설치 (sudo 는 TTY 에서 직접):
+#   sudo cp /home/orin/ilona-drowsy/scripts/ilona.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ilona
+#
+# 확인:  systemctl status ilona   /   ~/start_ilona.sh --status
+#
+# ⚠ 이 유닛을 enable 한 뒤에는 수동 재시작을 ~/start_ilona.sh 로 하지 말 것.
+#   스크립트의 포트 기준 종료가 systemd 관리 프로세스를 죽이면 Restart 정책이
+#   다시 띄워서 서로 죽고 살리는 루프가 된다. 대신:
+#     sudo systemctl restart ilona     재시작
+#     sudo systemctl stop ilona        내리기 (그 후엔 수동 스크립트 사용 가능)
+#   상태 조회(--status)는 언제든 안전하다.
+
+[Unit]
+Description=ILONA drowsy-driving runtime (start_ilona.sh)
+# 네트워크가 실제로 올라온 뒤에 시작해야 한다. 주소가 정해져야 인증서가
+# 그 주소로 발급되고, 음성 서버 후보 탐색도 의미가 있다.
+Wants=network-online.target
+After=network-online.target systemd-timesyncd.service
+
+[Service]
+Type=simple
+User=orin
+WorkingDirectory=/home/orin
+# --fg: systemd 가 프로세스를 직접 관리하도록 포그라운드 실행.
+# (기본 모드의 setsid 분리는 systemd 밖으로 도망가서 Restart 가 안 먹는다)
+ExecStart=/home/orin/start_ilona.sh --fg
+# RTC 없는 보드 - 시계가 맞기 전에 인증서를 만들면 not yet valid 가 된다.
+# 최대 25초까지 NTP 동기화를 기다린다 (실측: 부팅 후 수 초면 yes).
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 25); do [ "$(timedatectl show -p NTPSynchronized --value)" = yes ] && exit 0; sleep 1; done; echo "NTP 미동기 - 그래도 진행"; exit 0'
+Restart=on-failure
+RestartSec=5
+# MediaPipe 모델 로드 + 카메라 열기가 느리다.
+TimeoutStartSec=180
+# 종료 시 HTTPS 프록시 등 자식까지 같은 cgroup 으로 정리된다 (기본 KillMode).
+
+[Install]
+WantedBy=multi-user.target

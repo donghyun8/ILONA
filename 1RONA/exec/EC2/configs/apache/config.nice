@@ -1,0 +1,14 @@
+#! /bin/sh
+#
+# Created by configure
+
+"./configure" \
+"--prefix=/opt/httpd" \
+"--enable-module=so" \
+"--enable-rewrite" \
+"--enable-so" \
+"--enable-proxy" \
+"--enable-proxy-balancer" \
+"--enable-mods-shared=all" \
+"--enable-ssl" \
+"$@"

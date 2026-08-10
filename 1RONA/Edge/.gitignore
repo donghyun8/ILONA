@@ -1,0 +1,18 @@
+# 재생성 가능한 것
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 실행 산출물
+logs/
+exports/
+backups/
+
+# 비밀정보 — CA 개인키가 들어간다. scripts/setup_https_cert.sh 로 생성할 것
+certs/
+
+# 편집기
+.vscode/
+.idea/
+*.swp

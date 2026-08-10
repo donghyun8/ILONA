@@ -1,0 +1,24 @@
+{"id": "greet", "type": "single", "turns": ["안녕"]}
+{"id": "name-single", "type": "single", "turns": ["내 이름이 뭐라고?"]}
+{"id": "intro", "type": "single", "turns": ["자기소개 해봐"]}
+{"id": "sleepy", "type": "single", "turns": ["나 졸려"]}
+{"id": "sleepy-story", "type": "single", "turns": ["나 피곤한데 재밌는 이야기 좀 해봐."]}
+{"id": "story", "type": "single", "turns": ["재밌는 이야기 좀 해봐."]}
+{"id": "complain-1", "type": "single", "turns": ["재밌는 이야기를 하는데 너 지금 뭐하는 거야"]}
+{"id": "complain-2", "type": "single", "turns": ["너 진짜 실망이다. 똑바로 좀 해."]}
+{"id": "complain-3", "type": "single", "turns": ["개소리 하지마"]}
+{"id": "knowledge-1", "type": "single", "turns": ["피타고라스의 정리 설명해줘."]}
+{"id": "knowledge-2", "type": "single", "turns": ["현대모비스에 대해서 알고있어?"]}
+{"id": "stt-noise-1", "type": "single", "turns": ["타고나스의 정리 설명해줘."]}
+{"id": "stt-noise-2", "type": "single", "turns": ["아이큐 표시야"]}
+{"id": "stt-noise-3", "type": "single", "turns": ["가부터"]}
+{"id": "counting", "type": "single", "turns": ["하나 둘 셋"]}
+{"id": "thanks", "type": "single", "turns": ["감사합니다."]}
+{"id": "recite", "type": "single", "turns": ["가나다라마바사 아자차카타파하라고 해봐."]}
+{"id": "long-req", "type": "single", "turns": ["너 최대한 길게 말해봐."]}
+{"id": "speed-test", "type": "single", "turns": ["속도 테스트"]}
+{"id": "rest-area", "type": "single", "turns": ["졸음쉼터 어디 있어?"]}
+{"id": "mt-name", "type": "multi", "turns": ["내 이름은 재현이야", "내 이름이 뭐라고?"]}
+{"id": "mt-followup", "type": "multi", "turns": ["현대모비스에 대해서 알고 있어?", "더 자세히 설명해봐"]}
+{"id": "mt-drowsy", "type": "multi", "turns": ["나 좀 졸린 것 같아", "얼마나 가면 쉴 수 있어?", "알았어 고마워"]}
+{"id": "mt-smalltalk", "type": "multi", "turns": ["재밌는 이야기 해줘", "그래서 결말이 뭔데?"]}

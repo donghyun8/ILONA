@@ -1,0 +1,111 @@
+{
+  "minjae": {
+    "profile_id": "minjae",
+    "speaker_name": "강민재",
+    "registered_at": "2026-07-27T14:47:12",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\minjae.wav",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\minjae\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\minjae\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\minjae\\ref_audio.wav",
+    "ref_text": " 졸리면 절대 무리하지 마세요. 지금 휴게소가 가까운 것 같은데 들를까요?",
+    "test_synthesis": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\minjae\\test_synthesis.wav"
+  },
+  "child_6849": {
+    "profile_id": "child_6849",
+    "speaker_name": "AIHub_아동화자_6849",
+    "registered_at": "2026-07-30T18:19:42",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_6849.wav",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849\\ref_audio.wav",
+    "ref_text": " 부모님 사랑합니다 새로운 유치원을 가는 날이 왔다",
+    "test_synthesis": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849\\test_synthesis.wav",
+    "ref_text_note": "2026-08-06 교정: 등록 당시 ASR 라벨링이 '가는 날이 없다'로 오인식했다. 재전사(large-v3, beam=5) 결과 실제는 '왔다'. prompt_text 는 참조 정렬에 쓰이므로 틀리면 합성 품질에 손해다. 백업: registry.json.bak-reftext-20260806-143601"
+  },
+  "child_el158": {
+    "profile_id": "child_el158",
+    "speaker_name": "child_6849 가중치 + ElevenLabs 참조(1.58x 피치시프트)",
+    "registered_at": "2026-08-06T14:18:35",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ref_candidates\\el_raw.wav",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_el158\\ref_audio.wav",
+    "ref_text": "아빠! 졸지 말고 쉬었다 가자! 아빠! 졸지 말고 쉬었다 가자!",
+    "note": "ElevenLabs 성인 여성 음성을 1.58배 피치·포먼트 시프트해 아이 음역으로 올린 참조. 가중치는 child_6849 공유 — 되돌리려면 .env 의 ILONA_VOICE_PROFILE_ID 만 바꾼다."
+  },
+  "child_ep2x": {
+    "profile_id": "child_ep2x",
+    "speaker_name": "AIHub_아동화자_6849 (에폭 2배 재학습)",
+    "registered_at": "2026-08-06T14:57:24",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_ep2x.wav",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_ep2x\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_ep2x\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_ep2x\\ref_audio.wav",
+    "ref_text": " 부모님 사랑합니다 새로운 유치원을 가는 날이 없다",
+    "test_synthesis": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_ep2x\\test_synthesis.wav"
+  },
+  "child_6849_v2": {
+    "profile_id": "child_6849_v2",
+    "speaker_name": "AIHub_아동화자_6849 (재학습 598발화/52.9분)",
+    "registered_at": "2026-08-09T01:03:19",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_6849_v2",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v2\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v2\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v2\\ref_audio.wav",
+    "ref_text": "그리고 다시 재미있는 선생님으로 돌아오셨다",
+    "train_note": "598발화/52.9분, ASR자동전사, SoVITS 6ep / GPT 10ep. 슬라이싱 생략(이미 발화 단위). 앞무음150ms·뒤무음300ms·피크0.95 정규화. 참조=새 데이터에서 자동 선택."
+  },
+  "child_6849_v2_ref1": {
+    "profile_id": "child_6849_v2_ref1",
+    "speaker_name": "AIHub_아동화자_6849 (재학습 598발화/52.9분)",
+    "registered_at": "2026-08-09T01:03:19",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_6849_v2",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v2_ref1\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v2_ref1\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v2_ref1\\ref_audio.wav",
+    "ref_text": "부모님 사랑합니다 새로운 유치원을 가는 날이 없다",
+    "train_note": "598발화/52.9분, ASR자동전사, SoVITS 6ep / GPT 10ep. 슬라이싱 생략(이미 발화 단위). 앞무음150ms·뒤무음300ms·피크0.95 정규화. 참조=기존 child_6849 것 그대로(음색 유지용)."
+  },
+  "child_6849_v3": {
+    "profile_id": "child_6849_v3",
+    "speaker_name": "AIHub_아동화자_6849 LEECHAEWON(7세 여아) 정답전사 재학습",
+    "registered_at": "2026-08-09T06:05:34",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_6849_v3",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3\\ref_audio.wav",
+    "ref_text": "한 발로도 하고 다음에는 더 많이 하고 싶어 진다.",
+    "train_note": "598발화/52.6분, AIHub 정답 라벨 전사, 앞무음 100ms·뒤무음 400ms 상한, 피크0.95. 선택 체크포인트 SoVITS=child_6849_v3_e4_s600.pth GPT=child_6849_v3-e2.ckpt, 참조=new."
+  },
+  "child_6849_v3_old": {
+    "profile_id": "child_6849_v3_old",
+    "speaker_name": "AIHub_아동화자_6849 LEECHAEWON(7세 여아) 정답전사 재학습",
+    "registered_at": "2026-08-09T06:10:12",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_6849_v3",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3_old\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3_old\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3_old\\ref_audio.wav",
+    "ref_text": "부모님 사랑합니다 새로운 유치원을 가는 날이 왔다",
+    "train_note": "598발화/52.6분, AIHub 정답 라벨 전사, 앞무음 100ms·뒤무음 400ms 상한, 피크0.95. 선택 체크포인트 SoVITS=child_6849_v3_e4_s600.pth GPT=child_6849_v3-e2.ckpt, 참조=old."
+  },
+  "child_6849_v3_s6g8": {
+    "profile_id": "child_6849_v3_s6g8",
+    "speaker_name": "AIHub_아동화자_6849 LEECHAEWON(7세 여아) 정답전사 재학습",
+    "registered_at": "2026-08-09T06:37:31",
+    "version": "v2",
+    "source_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\raw\\child_6849_v3",
+    "sovits_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3_s6g8\\sovits_weight.pth",
+    "gpt_weight": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3_s6g8\\gpt_weight.ckpt",
+    "ref_audio": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\voice_profiles\\child_6849_v3_s6g8\\ref_audio.wav",
+    "ref_text": "부모님 사랑합니다 새로운 유치원을 가는 날이 왔다",
+    "train_note": "598발화/52.6분, AIHub 정답 라벨 전사, 앞무음 100ms·뒤무음 400ms 상한, 피크0.95. 선택 체크포인트 SoVITS=child_6849_v3_e6_s900.pth GPT=child_6849_v3-e8.ckpt, 참조=old."
+  }
+}

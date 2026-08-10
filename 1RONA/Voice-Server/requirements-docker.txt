@@ -1,0 +1,100 @@
+# Linux/Docker 전용 의존성 (베이스: pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime)
+#
+# 버전 결정 원칙: 추측하지 않고, 로컬에서 실제로 STT→LLM→TTS가 동작하는 것을
+# 검증한 환경(requirements.txt의 pip freeze 값)과 동일한 버전을 사용한다.
+#
+# 왜 requirements.txt를 그대로 쓰지 않는가:
+#  - requirements.txt는 Windows pip freeze 결과(213줄)라 pyreadline3,
+#    win32_setctime 같은 Windows 전용 패키지가 섞여 있다.
+#  - torch==2.6.0+cu124 / torchaudio==2.6.0+cu124 는 로컬 버전 지시자(+cu124)라
+#    기본 PyPI 인덱스에서 해석되지 않는다.
+#  - 무엇보다 베이스 이미지에 torch 2.6.0+cu124 / torchaudio 2.6.0+cu124가
+#    이미 설치돼 있다(컨테이너에서 실측 확인). 여기서 다시 설치하면 CUDA 빌드가
+#    CPU 빌드로 덮어써질 위험이 있으므로 torch/torchaudio는 절대 포함하지 않는다.
+#  - sounddevice(PortAudio 필요)는 클라이언트 전용이라 서버 이미지에서 제외한다.
+
+# --- 웹 서버 ---
+fastapi==0.140.0
+uvicorn[standard]==0.50.1
+websockets==12.0
+python-multipart==0.0.32
+
+# --- STT ---
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+av==17.1.0
+
+# --- LLM ---
+# transformers 4.50.0 -> 4.57.1 (2026-07-30, Kanana-2-1.3B-Instruct 요구사항).
+# 로컬(Windows venv)에서 GPT-SoVITS 호환성을 실측 검증했다(scripts/_phase1_tts_compat_inner.py):
+# GPT-SoVITS가 실제로 쓰는 transformers API(AutoModelForMaskedLM, HubertModel 등 5개)는
+# 4.50~4.57 사이에 바뀌지 않아 정상 동작함을 확인했다. tokenizers도 함께 올라간다.
+# 주의: ">=4.57"로 열어두면 transformers 5.x로 해석되므로 반드시 버전을 고정한다.
+transformers==4.57.1
+tokenizers==0.22.2
+accelerate==1.14.0
+bitsandbytes==0.50.0
+sentencepiece==0.2.2
+safetensors==0.8.0
+
+# --- 오디오 처리 ---
+# numpy는 GPT-SoVITS가 <2.0을 요구하므로 1.26.4 고정 (로컬 검증값과 동일)
+numpy==1.26.4
+scipy==1.15.3
+soundfile==0.14.0
+librosa==0.10.2
+numba==0.66.0
+
+# --- 한국어 처리 ---
+# kss는 6.0.6을 써야 한다: 6.0.4는 pyyaml==6.0을 정확히 고정하는데
+# pyyaml 6.0은 Python 3.11용 배포본이 없어 설치가 불가능하다(빌드 실패로 실측 확인).
+kss==6.0.6
+pecab==1.0.8
+g2pk2==0.0.3
+ko-pron==1.3
+jamo==0.4.1
+
+# --- GPT-SoVITS api_v2.py 런타임 의존성 ---
+# 레포 requirements.txt에서 학습/WebUI 전용(gradio, tensorboard)은 제외하고
+# 추론 경로에 필요한 것만 추렸다. 컨테이너는 추론만 담당하며 화자 등록(파인튜닝)은
+# 호스트에서 수행한다 — README의 "알려진 제한사항" 참고.
+pytorch-lightning==2.6.5
+x-transformers==2.24.0
+torchmetrics==1.5.0
+rotary-embedding-torch==0.9.1
+einops==0.8.2
+peft==0.17.1
+cn2an==0.5.24
+pypinyin==0.55.0
+jieba==0.42.1
+wordsegment==1.3.1
+g2p-en==2.1.0
+nltk==3.10.0
+split-lang==2.1.1
+fast-langdetect==1.0.1
+OpenCC==1.4.1
+ToJyutping==3.2.0
+chardet==7.4.3
+psutil==7.2.2
+tqdm==4.69.1
+ffmpeg-python==0.2.0
+onnxruntime-gpu==1.23.2
+PyYAML==6.0.3
+requests==2.34.2
+pydantic==2.10.6
+# matplotlib: 학습용 모듈로 보이지만 추론 경로에서도 transitive하게 import된다.
+# GPT_SoVITS/AR/modules/lr_schedulers.py가 최상단에서 pyplot을 import하고,
+# 이 파일이 t2s_lightning_module -> TTS.py -> api_v2.py 체인으로 딸려 들어온다
+# (컨테이너 실측: ModuleNotFoundError: No module named 'matplotlib'로 api_v2.py 조기 종료).
+matplotlib==3.10.9
+
+# --- 의도적으로 제외한 것 (근거) ---
+# pyopenjtalk        : 일본어 g2p용. 로컬 검증 환경에도 설치돼 있지 않은데
+#                      한국어 TTS가 정상 동작함을 확인했으므로 제외 (소스 빌드 비용 회피).
+# jieba_fast         : C 확장. 로컬에서도 빌드 실패해 순수 jieba로 대체하는 shim을 썼고
+#                      그 상태로 정상 동작함(중국어 성능용이라 한국어 경로와 무관).
+#                      Dockerfile에서 동일한 shim을 만들어 준다.
+# python-mecab-ko    : 로컬(Windows)에서는 설치되지 않았고 그 상태로 한국어 TTS가
+#                      동작했으므로 제외. 필요해지면 시스템 mecab과 함께 추가.
+# modelscope/funasr  : ASR 라벨링(화자 등록) 전용. 컨테이너는 추론만 하므로 제외.
+# gradio/tensorboard : WebUI/학습 전용.

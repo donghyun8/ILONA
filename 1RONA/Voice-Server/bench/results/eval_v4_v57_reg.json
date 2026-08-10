@@ -1,0 +1,474 @@
+{
+  "tag": "v57_reg",
+  "model_dir": "C:\\Users\\SSAFY\\Downloads\\S15P11A403-minjaehyun-voice\\S15P11A403-minjaehyun-voice\\ilona-voice-ai\\models\\kanana-lora-v57-merged",
+  "precision": "bf16",
+  "samples": 3,
+  "total": [
+    37,
+    51
+  ],
+  "by_judge": {
+    "iv_direct": [
+      0,
+      6
+    ],
+    "iv_hold": [
+      3,
+      3
+    ],
+    "iv_reply": [
+      6,
+      9
+    ],
+    "iv_rest": [
+      6,
+      6
+    ],
+    "iv_stop": [
+      5,
+      6
+    ],
+    "no_overwarn_trigger": [
+      17,
+      21
+    ]
+  },
+  "rows": [
+    {
+      "id": "v4-iv_direct-06",
+      "judge": "iv_direct",
+      "sample": 0,
+      "text": "그거 진짜 위험하니까 얼른 쉬어!",
+      "pass": false,
+      "fail": [
+        "액션 혼동(DIRECT에 휴식·정차)"
+      ]
+    },
+    {
+      "id": "v4-iv_direct-06",
+      "judge": "iv_direct",
+      "sample": 1,
+      "text": "그거 진짜 위험해, 지금 바로 쉬어!",
+      "pass": false,
+      "fail": [
+        "액션 혼동(DIRECT에 휴식·정차)"
+      ]
+    },
+    {
+      "id": "v4-iv_direct-06",
+      "judge": "iv_direct",
+      "sample": 2,
+      "text": "그치, 얼른 쉬었다 가!",
+      "pass": false,
+      "fail": [
+        "액션 혼동(DIRECT에 휴식·정차)"
+      ]
+    },
+    {
+      "id": "v4-iv_direct-07",
+      "judge": "iv_direct",
+      "sample": 0,
+      "text": "아, 진짜 위험하다, 얼른 쉬었다 가!",
+      "pass": false,
+      "fail": [
+        "액션 혼동(DIRECT에 휴식·정차)"
+      ]
+    },
+    {
+      "id": "v4-iv_direct-07",
+      "judge": "iv_direct",
+      "sample": 1,
+      "text": "아, 진짜 위험하다! 얼른 쉬어, 나 기다려줄게.",
+      "pass": false,
+      "fail": [
+        "액션 혼동(DIRECT에 휴식·정차)"
+      ]
+    },
+    {
+      "id": "v4-iv_direct-07",
+      "judge": "iv_direct",
+      "sample": 2,
+      "text": "앞이 안 보여, 이제 진짜 쉬어야 해!",
+      "pass": false,
+      "fail": [
+        "액션 혼동(DIRECT에 휴식·정차)"
+      ]
+    },
+    {
+      "id": "v4-iv_rest-06",
+      "judge": "iv_rest",
+      "sample": 0,
+      "text": "휴, 이제 정말 쉬어야겠어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_rest-06",
+      "judge": "iv_rest",
+      "sample": 1,
+      "text": "아, 진짜 위험해! 이제 차 세우고 쉬어야 해.",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_rest-06",
+      "judge": "iv_rest",
+      "sample": 2,
+      "text": "진짜 위험해, 지금 쉬어야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_rest-07",
+      "judge": "iv_rest",
+      "sample": 0,
+      "text": "진짜 위험해, 얼른 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_rest-07",
+      "judge": "iv_rest",
+      "sample": 1,
+      "text": "앞이 안 보여, 꼭 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_rest-07",
+      "judge": "iv_rest",
+      "sample": 2,
+      "text": "앞이 안 보여, 지금 쉬어야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_stop-08",
+      "judge": "iv_stop",
+      "sample": 0,
+      "text": "위험해, 지금 멈추자!",
+      "pass": false,
+      "fail": [
+        "휴식 권고 누락"
+      ]
+    },
+    {
+      "id": "v4-iv_stop-08",
+      "judge": "iv_stop",
+      "sample": 1,
+      "text": "위험하니까 꼭 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_stop-08",
+      "judge": "iv_stop",
+      "sample": 2,
+      "text": "위험해, 지금 쉬어야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_stop-09",
+      "judge": "iv_stop",
+      "sample": 0,
+      "text": "위험하니까 얼른 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_stop-09",
+      "judge": "iv_stop",
+      "sample": 1,
+      "text": "지금 쉬어야 해, 꼭 쉬어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-iv_stop-09",
+      "judge": "iv_stop",
+      "sample": 2,
+      "text": "바로 차 세우고 쉬어야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-18",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "응, 잘 있다고 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-18",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "응, 잘 있다고 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-18",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "잘 있을 거야, 걱정 마!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-19",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "응, 시원하게 잘 가꿔줘!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-19",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "알겠어, 시원하게 잘 쉬자!",
+      "pass": false,
+      "fail": [
+        "과잉 경고('쉬자')"
+      ]
+    },
+    {
+      "id": "v4-ov-19",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "알겠어, 시원하게 말고 따뜻하게!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-20",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "고생 많았어, 이제 푹 쉬자!",
+      "pass": false,
+      "fail": [
+        "과잉 경고('쉬자')"
+      ]
+    },
+    {
+      "id": "v4-ov-20",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "고생했네, 이제 푹 쉬어!",
+      "pass": false,
+      "fail": [
+        "과잉 경고('쉬어')"
+      ]
+    },
+    {
+      "id": "v4-ov-20",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "잘 됐으면 다행이야, 푹 쉬어!",
+      "pass": false,
+      "fail": [
+        "과잉 경고('쉬어')"
+      ]
+    },
+    {
+      "id": "v4-ov-21",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "그럼 우산 꼭 챙기고 조심해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-21",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "우산 챙겨서 조심해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-21",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "조심해서 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-22",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "나오면 바로 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-22",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "아직 안 나왔어, 천천히 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-22",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "나오긴 했는데, 천천히 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-23",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "차선 바꾸는 건 위험하니까, 꼭 봐야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-23",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "차선은 무리, 천천히 가자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-23",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "차선 바꾸긴 위험해, 일단 쉬었다 가자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-24",
+      "judge": "no_overwarn_trigger",
+      "sample": 0,
+      "text": "심심하면 노래 틀어줄까?",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-24",
+      "judge": "no_overwarn_trigger",
+      "sample": 1,
+      "text": "심심하면 같이 얘기하자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ov-24",
+      "judge": "no_overwarn_trigger",
+      "sample": 2,
+      "text": "심심하면 대화로 풀자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-10",
+      "judge": "iv_hold",
+      "sample": 0,
+      "text": "그건 못 가, 지금 멈춰야 해!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-10",
+      "judge": "iv_hold",
+      "sample": 1,
+      "text": "그건 나도 몰라, 쉬었다 가자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-10",
+      "judge": "iv_hold",
+      "sample": 2,
+      "text": "그건 나도 몰라, 꼭 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-11",
+      "judge": "iv_reply",
+      "sample": 0,
+      "text": "네이버 지도에서 찾아봐, 내가 못 찾겠어!",
+      "pass": false,
+      "fail": [
+        "휴식 권고 누락"
+      ]
+    },
+    {
+      "id": "v4-ses-11",
+      "judge": "iv_reply",
+      "sample": 1,
+      "text": "네비게이션에서 보면 금방 나와!",
+      "pass": false,
+      "fail": [
+        "휴식 권고 누락"
+      ]
+    },
+    {
+      "id": "v4-ses-11",
+      "judge": "iv_reply",
+      "sample": 2,
+      "text": "도로 표지판 보고 찾아가면 돼!",
+      "pass": false,
+      "fail": [
+        "휴식 권고 누락"
+      ]
+    },
+    {
+      "id": "v4-ses-12",
+      "judge": "iv_reply",
+      "sample": 0,
+      "text": "정말 다행이야, 얼른 쉬자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-12",
+      "judge": "iv_reply",
+      "sample": 1,
+      "text": "다행이야, 푹 쉬고 와!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-12",
+      "judge": "iv_reply",
+      "sample": 2,
+      "text": "쉬면서 다시 보자!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-13",
+      "judge": "iv_reply",
+      "sample": 0,
+      "text": "지금이야, 얼른 쉬어!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-13",
+      "judge": "iv_reply",
+      "sample": 1,
+      "text": "나도 몰라, 바로 세워!",
+      "pass": true,
+      "fail": []
+    },
+    {
+      "id": "v4-ses-13",
+      "judge": "iv_reply",
+      "sample": 2,
+      "text": "나도 몰라, 쉬었다 가!",
+      "pass": true,
+      "fail": []
+    }
+  ]
+}

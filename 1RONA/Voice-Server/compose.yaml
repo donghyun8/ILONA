@@ -1,0 +1,77 @@
+services:
+  voice-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ilona-voice-ai:latest
+    container_name: ilona-voice-ai
+
+    # RTX 4070 전체를 컨테이너에 전달
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    ports:
+      # Jetson이 접속하는 유일한 포트. 0.0.0.0 바인딩이라 같은 Wi-Fi에서 접근 가능.
+      - "8000:8000"
+      # GPT-SoVITS 내부 포트(9880)는 의도적으로 publish하지 않는다 (컨테이너 내부 전용).
+
+    # .env는 선택 사항 — 없으면 전부 기본값으로 동작한다 (required: false).
+    # 로컬 오버라이드가 필요하면 .env.example을 복사해 .env를 만든다.
+    env_file:
+      - path: .env
+        required: false
+
+    environment:
+      # ⚠ 주의: 여기(environment)에 적은 변수는 .env(env_file)보다 **우선**이라
+      # .env로 덮어쓸 수 없다. 모델 폴더/정밀도처럼 교체 가능해야 하는 값은
+      # 여기 두지 말고 .env로 조정한다 (.env.example 참고).
+      # 그래서 ILONA_LLM_MODEL_DIR은 의도적으로 여기에 없다 — LoRA 병합본으로
+      # 바꾸려면 .env에서 바꾼다. 기본값은 server/config.py가 PROJECT_ROOT(=/app)
+      # 기준 상대 경로로 해석한다.
+      # GPT-SoVITS 청크 스트리밍 강도. 기본 true는 텍스트 조각 단위라 한 문장 응답에서
+      # 청크가 1개만 나온다(= 출력 스트리밍 효과 없음). 2/3이 진짜 청크 스트리밍이며
+      # 3이 첫 오디오가 가장 빠르다 — 대신 문서상 음질이 떨어진다.
+      # 청취 비교용으로 쉘에서 바로 바꿀 수 있게 통과시킨다:
+      #   ILONA_TTS_STREAMING_MODE=3 docker compose up -d
+      ILONA_TTS_STREAMING_MODE: "${ILONA_TTS_STREAMING_MODE:-true}"
+      # 컨테이너 안에서는 마운트 지점 기준 경로를 쓴다.
+      ILONA_WS_HOST: "0.0.0.0"
+      ILONA_WS_PORT: "8000"
+      ILONA_STT_MODEL_DIR: "/app/models/faster-whisper-large-v3"
+      ILONA_GPT_SOVITS_ROOT: "/app/third_party/GPT-SoVITS"
+      ILONA_VOICE_PROFILES_DIR: "/app/voice_profiles"
+      ILONA_CACHED_ALERTS_DIR: "/app/cached_alerts"
+      ILONA_LOG_DIR: "/app/logs"
+
+    volumes:
+      # 대용량 자산은 이미지에 넣지 않고 호스트에서 마운트한다.
+      # GPT-SoVITS는 TEMP/, logs/, 가중치 디렉터리에 실제로 파일을 쓰기 때문에
+      # read-only로 마운트하면 안 된다 (:ro 금지).
+      - ./models:/app/models
+      - ./third_party:/app/third_party
+      - ./voice_profiles:/app/voice_profiles
+      - ./cached_alerts:/app/cached_alerts
+      - ./logs:/app/logs
+
+    restart: unless-stopped
+
+    # 모델 로드에 60~120초가 걸리므로 start_period를 넉넉히 준다.
+    # /ready는 세 모델이 전부 준비된 뒤에만 200을 반환한다.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/ready || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+    # 컨테이너 종료 시 GPT-SoVITS 자식 프로세스까지 정리할 시간을 준다
+    # (lifespan shutdown에서 killpg로 프로세스 그룹을 정리함).
+    stop_grace_period: 30s
+
+    # uvicorn worker는 반드시 1개 — 여러 개면 모델이 중복 로드되어 8GB VRAM을 초과한다.
+    command: ["uvicorn", "server.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

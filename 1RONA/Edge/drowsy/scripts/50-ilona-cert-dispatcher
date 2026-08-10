@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# NetworkManager dispatcher hook — 주소가 바뀌면 HTTPS 인증서를 다시 발급한다.
+#
+# 설치:
+#     sudo cp scripts/50-ilona-cert-dispatcher /etc/NetworkManager/dispatcher.d/50-ilona-cert
+#     sudo chown root:root /etc/NetworkManager/dispatcher.d/50-ilona-cert
+#     sudo chmod 755 /etc/NetworkManager/dispatcher.d/50-ilona-cert
+#
+# 왜 필요한가
+#
+# Orin 을 들고 나가 폰 테더링에 물리면 주소가 매번 달라진다(폰이 정한다).
+# 인증서 SAN 에 그 주소가 없으면 폰이 HTTPS 를 거부하고, secure context 가
+# 사라져 GPS 까지 죽는다.
+#
+# setup_https_cert.sh 가 현재 바인딩된 주소를 SAN 에 넣어주지만, 지금은 런타임을
+# 시작할 때만 돈다. 그래서 "핫스팟에 붙은 뒤에 런타임을 켜라"는 순서를 사람이
+# 기억해야 했다. 시연 현장에서 틀리기 쉬운 조건이다.
+#
+# 이 훅이 그 조건을 없앤다. 주소를 새로 받는 순간 인증서가 따라간다.
+#
+# NetworkManager 가 인자 두 개로 호출한다: <인터페이스> <액션>
+
+set -uo pipefail
+
+INTERFACE="${1:-}"
+ACTION="${2:-}"
+
+PROJECT_ROOT=/home/orin/ilona-drowsy
+LOG=/var/log/ilona-cert-dispatcher.log
+CERT="$PROJECT_ROOT/certs/https/orin-https.crt"
+
+# 주소가 실제로 생기거나 바뀌는 순간만 처리한다. down/pre-up 등은 무시한다.
+case "$ACTION" in
+  up|dhcp4-change|dhcp6-change) ;;
+  *) exit 0 ;;
+esac
+
+# 루프백과 docker 브리지는 대상이 아니다.
+case "$INTERFACE" in
+  lo|docker*|veth*|br-*) exit 0 ;;
+esac
+
+say() { printf '%s %s\n' "$(date -Is)" "$*" >> "$LOG" 2>/dev/null || true; }
+
+ADDR="$(ip -4 -o addr show dev "$INTERFACE" 2>/dev/null \
+        | awk '{print $4}' | cut -d/ -f1 | head -1)"
+[[ -n "${ADDR:-}" ]] || exit 0
+
+# 이미 인증서에 있으면 아무것도 하지 않는다. 재발급은 TLS 프록시 재시작을
+# 부르므로 불필요하게 돌리면 폰 연결이 끊긴다.
+if [[ -s "$CERT" ]] \
+   && openssl x509 -in "$CERT" -noout -text 2>/dev/null \
+      | grep -q "IP Address:$ADDR\b"; then
+  exit 0
+fi
+
+say "$INTERFACE $ACTION -> $ADDR 가 인증서에 없다. 재발급한다."
+
+# setup_https_cert.sh 는 hostname -I 의 모든 주소를 SAN 에 넣는다.
+if ! bash "$PROJECT_ROOT/scripts/setup_https_cert.sh" "$ADDR" >>"$LOG" 2>&1; then
+  say "재발급 실패"
+  exit 0
+fi
+say "재발급 완료"
+
+# 프록시가 돌고 있으면 새 인증서를 물리도록 다시 띄운다. 안 돌고 있으면
+# 아무것도 하지 않는다 - 런타임 시작 스크립트가 알아서 띄운다.
+if pgrep -f "https_tls_proxy.py" >/dev/null 2>&1; then
+  pkill -f "https_tls_proxy.py" 2>/dev/null || true
+  sleep 1
+  mkdir -p "$PROJECT_ROOT/logs/https_proxy"
+  setsid "$PROJECT_ROOT/.venv/bin/python" \
+    "$PROJECT_ROOT/scripts/https_tls_proxy.py" \
+    --listen-host 0.0.0.0 --listen-port 8443 \
+    --upstream-host 127.0.0.1 --upstream-port 8000 \
+    --cert-file "$PROJECT_ROOT/certs/https/orin-https.crt" \
+    --key-file "$PROJECT_ROOT/certs/https/orin-https.key" \
+    >> "$PROJECT_ROOT/logs/https_proxy/stdout.log" \
+    2>> "$PROJECT_ROOT/logs/https_proxy/stderr.log" < /dev/null &
+  say "TLS 프록시 재시작"
+fi
+
+exit 0

@@ -1,0 +1,37 @@
+<?xml version="1.0" standalone='no'?><!--*-nxml-*-->
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+
+<!--
+  Orin 을 mDNS 서비스로 광고한다.
+
+  설치:
+      sudo cp scripts/avahi-ilona.service /etc/avahi/services/ilona.service
+      sudo systemctl reload avahi-daemon
+
+  왜 필요한가
+
+  호스트 레코드(orin.local -> IP)만 있으면 `https://orin.local:8443` 직접 접속은
+  되지만, 안드로이드 `NsdManager` 는 호스트명이 아니라 **서비스**를 탐색한다.
+  WebView 가 `.local` 을 못 푸는 기기를 위한 폴백 경로를 열어두려면 서비스
+  광고가 있어야 한다.
+
+  앱은 둘 중 하나를 쓰면 된다:
+    A) https://orin.local:8443 으로 바로 접속        (호스트 레코드만 필요)
+    B) NsdManager 로 _https._tcp 발견 -> IP 획득     (이 파일이 필요)
+
+  두 경로 모두 인증서 검증을 통과한다. 서버 인증서 SAN 에 DNS:orin.local 이
+  들어 있고, 현재 바인딩된 IP 들도 기동 시 자동으로 포함된다.
+-->
+
+<service-group>
+  <name replace-wildcards="yes">ILONA on %h</name>
+
+  <service>
+    <type>_https._tcp</type>
+    <port>8443</port>
+    <!-- 앱이 여러 mDNS 기기 중 우리 것을 골라낼 수 있게 표식을 남긴다. -->
+    <txt-record>role=orin</txt-record>
+    <txt-record>app=ilona</txt-record>
+    <txt-record>path=/</txt-record>
+  </service>
+</service-group>

@@ -1,0 +1,61 @@
+{"id": "real000", "turns": [{"text": "어이 김논아 뭐하나", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real001", "turns": [{"text": "너 이름이 뭐야?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real002", "turns": [{"text": "너 내가 누구야?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real003", "turns": [{"text": "내가 누구냐고 내가", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real004", "turns": [{"text": "너한테 말 거는 내가 누구냐고", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real005", "turns": [{"text": "지금 너가 누구랑 이야기하고 있냐고", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real006", "turns": [{"text": "그래 그럼 내가 누구야?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real007", "turns": [{"text": "너 말고 내가 누구냐고", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real008", "turns": [{"text": "너 말고 너랑 말하고 있는", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real009", "turns": [{"text": "그래 아빠랑 얘기하고 있다 해야지", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real010", "turns": [{"text": "그래 아빠는 로나가 좋아", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real011", "turns": [{"text": "그래", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real012", "turns": [{"text": "로나야 재밌는 거 해줘.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real013", "turns": [{"text": "어... 모르겠는데?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real014", "turns": [{"text": "천도 복숭아", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real015", "turns": [{"text": "로나야", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real016", "turns": [{"text": "로나야 나", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real017", "turns": [{"text": "로나야 그냥 불렀는데 왜 로나야 사랑해라고 해?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real018", "turns": [{"text": "그랬어?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real019", "turns": [{"text": "3", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real020", "turns": [{"text": "점심 뭐 먹었어?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real021", "turns": [{"text": "라면 먹으면 어떡해 건강에 안 좋은데", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real022", "turns": [{"text": "맛있었어?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real023", "turns": [{"text": "나 뭐 먹었냐고?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real024", "turns": [{"text": "나 뭐 먹었냐고 물어본 거 아니야?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real025", "turns": [{"text": "투는 뭐야 투", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real026", "turns": [{"text": "로나야 키미 K3가 뭐야?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real027", "turns": [{"text": "아니.. 키미 K3", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real028", "turns": [{"text": "로나야 LLM이 뭔지 알아?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real029", "turns": [{"text": "그런 것도 알아?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real030", "turns": [{"text": "우리 로나 똑똑하네", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real031", "turns": [{"text": "아빠는 똑똑해?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real032", "turns": [{"text": "아빠가 뭘 잘 못 봐.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real033", "turns": [{"text": "고맙습니다.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real034", "turns": [{"text": "다음 영상에서 만나요.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real035", "turns": [{"text": "철구가 사실 똑똑한 거라는 변호사들군요. 최근 철구의 불법 사채와 관련해서 많은 변호사들이 입을 모아 말하는 게 있는데 필리핀에서 도박을 하기 위해 불법 사채를 썼다고 했는데 우리나라는 도박을 할 걸 알고 해준 대출은 갚아야 의무가 없어서 사라져요.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real036", "turns": [{"text": "로나야 뭐하고 있었어?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real037", "turns": [{"text": "뭐라고?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real038", "turns": [{"text": "아", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real039", "turns": [{"text": "뭐하고 있었는데", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real040", "turns": [{"text": "아빠는 지금 왔는데.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real041", "turns": [{"text": "로나", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real042", "turns": [{"text": "아니 로나야", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real043", "turns": [{"text": "무슨 소리야", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real044", "turns": [{"text": "뭐하고 있었다고?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real045", "turns": [{"text": "방금 왔는데 어떻게 아빠랑 놀고 있어", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real046", "turns": [{"text": "방금 왔다니까", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real047", "turns": [{"text": "로나야 점심 뭐 먹었어?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real048", "turns": [{"text": "점심 안 먹으면 어떡해", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real049", "turns": [{"text": "그러면 빨리 집가서 점심 먹을까?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real050", "turns": [{"text": "그래, 빨리 가자.", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real051", "turns": [{"text": "로나야 근데 아빠 좀 졸리다", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real052", "turns": [{"text": "빨리 가야 점심 빨리 먹지 않나?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real053", "turns": [{"text": "먹다 먹어는 무슨 표현이야?", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real054", "turns": [{"text": "전제약", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real055", "turns": [{"text": "어떡해 우리 로나", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real056", "turns": [{"text": "내가 왜 걱정돼", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real057", "turns": [{"text": "걱정인데", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real058", "turns": [{"text": "뭐가 걱정인데", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real059", "turns": [{"text": "아 아빠 잠 다 깼어", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}
+{"id": "real060", "turns": [{"text": "다행이야", "context": {"schema_version": 2, "drowsiness_level": 0, "recovery_state": "IDLE"}}]}

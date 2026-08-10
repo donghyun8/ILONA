@@ -1,0 +1,25 @@
+# 가상환경
+.venv/
+
+# 대용량 모델 가중치 (로컬에서 별도 다운로드/클론)
+models/
+third_party/
+
+# 로그
+logs/*.log
+logs/*.wav
+
+# 캐시/산출물
+cached_alerts/*.wav
+voice_profiles/raw/*
+# 가중치만 제외한다 — registry.json 과 참조 전사는 서버가 화자를 찾는 데 필요하다
+voice_profiles/*/*.pth
+voice_profiles/*/*.ckpt
+voice_profiles/*/*.wav
+!voice_profiles/raw/.gitkeep
+
+__pycache__/
+*.pyc
+
+# 환경변수 실제 값 (Docker 통합, 2026-07-28) — .env.example만 추적한다
+.env
