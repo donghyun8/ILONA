@@ -72,7 +72,7 @@ flowchart LR
 | --- | --- | --- |
 | 연속 대화 · 발화 종료부터 첫 재생 ACK | 초기 `10.23초` → 최종 기록 `2.25초` | [최적화 타임라인](Edge/drowsy/docs/36_latency_timeline_for_presentation_20260807.md) |
 | 고정 응답 30쌍 · 마지막 PCM부터 첫 WAV | REST 평균 `1476.4ms` → 스트리밍 `1117.5ms` | [통제 A/B 실험](Edge/drowsy/docs/11_fixed_reply_streaming_ab_report_20260730.md) |
-| 캐시를 사용하는 1차 개입 경로 | 약 `85ms` 기록 | [연결 안정화·최적화 기록](Edge/drowsy/docs/27_voice_latency_optimization_story_20260806.md) |
+| 캐시를 사용하는 1차 개입 경로 | 약 `85ms` 기록 | [연결 안정화·계측 기록](Edge/drowsy/docs/33_conversation_quality_and_connection_stability_20260807.md) |
 
 각 행은 서로 다른 경로와 실험 조건의 기록입니다. 수치와 조건의 상세 내용은 연결한 원본 문서에 남겼습니다. 이번 저장소 이전 과정에서 장비 성능을 새로 측정하지는 않았습니다.
 
