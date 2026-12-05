@@ -1,0 +1,406 @@
+{
+  "metric": "last voiced frame to first playback-start ACK",
+  "metric_field": "stages_ms.last_voice_to_phone_play_start_ack",
+  "baseline_archive": {
+    "drive_id": "1BEvtDJcGkKDF5tm1dEAY0wJv-6nY-f1s",
+    "sha256": "d05a9e01ecdb99a92fa0b3ecfc63049640714c420991f01f3db273efacbd25b1",
+    "path": "S403_orin_handoff_20260730_171936/evidence/logs/voice_latency_conversation_20260729_171431.jsonl",
+    "raw_records": 10,
+    "selected_baseline_records": 3,
+    "other_records_retained": 7
+  },
+  "later_raw_log_files": [
+    {
+      "run": "20260805_165609",
+      "id": "1PWvZU1ewer-RqvMbOgzAKjK6lWxh-bqI",
+      "sha256": "a9be8a080a5456422e24a2b18acef7a9a76b3bf0583ed8dc4e86f7c74eaf59dd"
+    },
+    {
+      "run": "20260805_183840",
+      "id": "1WY7b1DLPdJ1w__8HRRpO3SPBpgo2AYHq",
+      "sha256": "c57cd8ceaab2163b0961ccfe48993e856a22885eb95010957b52c7cda7c71dbc"
+    },
+    {
+      "run": "20260805_170922",
+      "id": "1P8py-nyZbf2hTloaYj1wWLDvfHZR9gbs",
+      "sha256": "a7152043a026dfde50c3f1d7425374f9367d944ae452795aee27dab19c556445"
+    },
+    {
+      "run": "20260805_174658",
+      "id": "1HE9GSJhKUjVshufuDnWUGttAbk97htX_",
+      "sha256": "f8e8bad96aed27ce6fae8142a658e545d5494ae3c32797f34695884fe8db16a7"
+    },
+    {
+      "run": "20260805_132428",
+      "id": "182sKj-4ivuUT8cddAxIew9ueo1fETyXM",
+      "sha256": "8f0b1ead5b0aeecbc1b6b1d5fc47962fcfb49f85e47d8fb5ef100c2c2d0538ab"
+    },
+    {
+      "run": "20260805_133051",
+      "id": "18pxlTmue3c349GcLSt3AkCa2Wlx6DX4t",
+      "sha256": "a8ff0ba953b6e1a0c372788a3a0011d1aa87ba05624b74cee0fb92dc8b4f6f22"
+    },
+    {
+      "run": "20260805_132002",
+      "id": "1BgTqtQE2DaU1l0fVCNHef5Fx2t9iqXpG",
+      "sha256": "5aaf2daa3a522372fa77608db83bf7b7ba207f985d3ed3b49094d4d4405cae5e"
+    },
+    {
+      "run": "20260803_153642",
+      "id": "1VQb0oLUlXNBEYtpQ5v7nNBtUNrR8aexU",
+      "sha256": "bcf345626782283c7765c36a1fad92603ca5a559a83e19784ad4471f15808c1c"
+    },
+    {
+      "run": "20260803_155700",
+      "id": "1kFnnIK0FwlZmrWSKS2LTl8H5Fvf1uNoo",
+      "sha256": "f5a28ec908bcff8648a74e171d5a3734083b000cb57f747057ff8417a3137b56"
+    },
+    {
+      "run": "20260803_150713",
+      "id": "1MOJZU5yzxqq0dUpquJk8-fZ8w9Yo3ZTp",
+      "sha256": "5d52248d01325b3aac6504e2de68ec71dc5f8c36b623ea7f5c29556d31187613"
+    },
+    {
+      "run": "20260803_151900",
+      "id": "1MGqT6rbolwLlLN78QbrQLSMzESyqVXBC",
+      "sha256": "f4720629507373207f2e83c380c6d98672278bd26631ddd97148418a8fd6a934"
+    },
+    {
+      "run": "20260803_120541",
+      "id": "1T7iz4eBk5Yld5YFPuDar9QRId5F7kBGX",
+      "sha256": "42f5356708e09312b1c4c27bb045a32fb4b8efbb8a300174d5f939d5e34cebde"
+    },
+    {
+      "run": "20260803_143419",
+      "id": "1gUthjyLxvtLb9vPoOe5c12b3P7XEMZYd",
+      "sha256": "67ffcdd6a4c7fc7de9042b2c534aecc8924af92aa1ba4ab4668e6ac9eebaf6c0"
+    },
+    {
+      "run": "20260803_103435",
+      "id": "1NEm1cd9AqcuU-7Q0GprbSTwn-y3ExT52",
+      "sha256": "ddce616951bfc6bb03162ee550f69db372da7c5d332f2c0f42c018927ac2467a"
+    },
+    {
+      "run": "20260731_165026",
+      "id": "12CxbVemR_yZunwgPtwYLgTH-cKb73HDh",
+      "sha256": "6024d67bd1dffe00cd9854076ff3a4403a9cdb34c67eb518d14637d91eeaf7d7"
+    },
+    {
+      "run": "20260731_151703",
+      "id": "1K3XYkEVDHVrJFE1eweZWK-Y1Mu_GuC8d",
+      "sha256": "bcf82cf4b009ced67f77b4cfeb24ecb84e2422b2e0f690ed8d40896e0ee58033"
+    },
+    {
+      "run": "20260731_154430",
+      "id": "1nEN8U8bdwGiDvAQwXgJUP-UJWbSnihgW",
+      "sha256": "7efbf9b531e5b54b8839c306f5b11e221b9aad7572008064593de97a9e035b0b"
+    },
+    {
+      "run": "20260731_140609",
+      "id": "1R_dNZvbF07K_8Wpvfqp4TE6Pexy7SAuE",
+      "sha256": "a4b86c6632adbff51bac31a63745d70fc0252f62be41d62c586ef918f255c521"
+    },
+    {
+      "run": "20260731_150649",
+      "id": "1w1frJaEB5_fqhZdeSzW-HdTJkM_Y1pes",
+      "sha256": "70ae6f65e5475203558a709b04ea41ede21f7df789870a0fe181a29839b22f96"
+    },
+    {
+      "run": "20260731_143205",
+      "id": "1ijo87pov4FMmSBjEjh4cFylPPF5YNbYC",
+      "sha256": "dc0b1ce2355cb67318ba639a16244e91a5a2cad6687450bbf2b470c5710d8a99"
+    },
+    {
+      "run": "20260731_135925",
+      "id": "1uWOOrCEWGcQ-VJ_wBQFQXjqhQ4RDowwG",
+      "sha256": "a49ab790ac54f33c4484241c382645009b522cedff621396330355698f1f9d94"
+    },
+    {
+      "run": "20260731_130306",
+      "id": "1v7-BbtfsqlOdmSg2lsyM75WUw8Xy2jD0",
+      "sha256": "1b2d542f8c8718db4a0b630f43e5c88142e9c04033c09e01dacb58f1d927e639"
+    },
+    {
+      "run": "20260731_123519",
+      "id": "1uwDKjFSwnlCxJz5qrgn2qQOnr6nyAcjt",
+      "sha256": "81c3ffd54ccdff47bafdcb1f607f80c132803f6562e924d04fd4be6e38e9ba45"
+    },
+    {
+      "run": "20260731_122412",
+      "id": "16KaJkUVtTXWHk3vJANZ5UUyuJ02sJALf",
+      "sha256": "b07bdf858b841576e78d6293f0f99d5125a7f5aa06d1e9fbdf27a2dfe8e9a6ac"
+    },
+    {
+      "run": "20260731_142201",
+      "id": "14LCtU3YWHhXdclhrwU6LHq2S-KmD-ng-",
+      "sha256": "2fb68a0586945eae746b777a31d4398f07635aba8a2d2563f174cc7d0ee6cb03"
+    },
+    {
+      "run": "20260731_120515",
+      "id": "1zxF8g1K70WqGzDhSTtfB-uq-gS06BQ2Q",
+      "sha256": "0627205e00078f061c8db4df4ace2959d7d94703e69121738e9ebf735e76c1ab"
+    },
+    {
+      "run": "20260731_120724",
+      "id": "1boQlAO89jKYVz8UcScIhmTChjdeip-a3",
+      "sha256": "eaefe9c4575e2058ba847b7a3cef7938cab1c23855c49a1e51cac018fc5ea005"
+    },
+    {
+      "run": "20260731_115253",
+      "id": "1VEXDg6brVVgV5ZZ5W_KI2NRUtdVbjBuR",
+      "sha256": "4edbbba7ce6e75e983daaf3b132c64d647498d966ab5d75ffbd18f68c93de30f"
+    }
+  ],
+  "late_records": 234,
+  "classification": [
+    {
+      "run": "20260805_132002",
+      "record_index": 1,
+      "phone_event_id": 41,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 1,
+      "phone_event_id": 39,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 2,
+      "phone_event_id": 169,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 3,
+      "phone_event_id": 209,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 4,
+      "phone_event_id": 247,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 5,
+      "phone_event_id": 291,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 6,
+      "phone_event_id": 328,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 7,
+      "phone_event_id": 359,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 8,
+      "phone_event_id": 424,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 9,
+      "phone_event_id": 463,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_132428",
+      "record_index": 10,
+      "phone_event_id": 507,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_133051",
+      "record_index": 1,
+      "phone_event_id": 35,
+      "request_kind": "conversation",
+      "method": "conversation_metadata"
+    },
+    {
+      "run": "20260805_165609",
+      "record_index": 1,
+      "phone_event_id": 167,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_165609",
+      "record_index": 2,
+      "phone_event_id": 283,
+      "request_kind": "rest_stop_alert",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_165609",
+      "record_index": 3,
+      "phone_event_id": 372,
+      "request_kind": "voice_turn",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 1,
+      "phone_event_id": 150,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 2,
+      "phone_event_id": 229,
+      "request_kind": "rest_stop_alert",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 3,
+      "phone_event_id": 293,
+      "request_kind": "voice_turn",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 4,
+      "phone_event_id": 455,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 5,
+      "phone_event_id": 524,
+      "request_kind": "voice_turn",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 6,
+      "phone_event_id": 5802,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 7,
+      "phone_event_id": 5922,
+      "request_kind": "rest_stop_alert",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 8,
+      "phone_event_id": 6254,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 9,
+      "phone_event_id": 6320,
+      "request_kind": "voice_turn",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 10,
+      "phone_event_id": 6377,
+      "request_kind": "rest_stop_alert",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_170922",
+      "record_index": 11,
+      "phone_event_id": 6460,
+      "request_kind": "voice_turn",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_174658",
+      "record_index": 1,
+      "phone_event_id": 157,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_174658",
+      "record_index": 2,
+      "phone_event_id": 273,
+      "request_kind": "rest_stop_alert",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_183840",
+      "record_index": 1,
+      "phone_event_id": 175,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_183840",
+      "record_index": 2,
+      "phone_event_id": 365,
+      "request_kind": "rest_stop_alert",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_183840",
+      "record_index": 3,
+      "phone_event_id": 439,
+      "request_kind": "intervention",
+      "method": "joined_intervention_event"
+    },
+    {
+      "run": "20260805_183840",
+      "record_index": 4,
+      "phone_event_id": 576,
+      "request_kind": "voice_turn",
+      "method": "joined_intervention_event"
+    }
+  ],
+  "events": [
+    {
+      "run": "20260805_165609",
+      "id": "1AsV0-cbPFCZQOmTTPBuIimneoB6HiLPx",
+      "sha256": "ce99876e94aa31086621e361a85a99ac44d4e992052fe552772678d8efb5b311"
+    },
+    {
+      "run": "20260805_170922",
+      "id": "1FHMmcU8edUbwwUDQEjJMYwbECDyBRdgi",
+      "sha256": "06a97dfe6be3b9940f86e868c2405b4dcb97a10476e97bbb2b0b116849be2ca0"
+    },
+    {
+      "run": "20260805_174658",
+      "id": "10zJoV94y-3FR-Bmzk0DuVknXe1dydKsd",
+      "sha256": "85c33f3c7b6d7f9ae20f20838cdc5a6af19904f4c6505169656207b093e40641"
+    },
+    {
+      "run": "20260805_183840",
+      "id": "1MVQITICL_esR93ZJm6K2ZtAbZ9Celue2",
+      "sha256": "5abc57db4780fef90ee9aa72e9329a1ed6cef8a12e67fe815888c998a46d8504"
+    }
+  ],
+  "incomplete_event_lines_skipped": 1,
+  "privacy": "Only timing fields, run labels and numeric event IDs are exported. Speech, GPS, network addresses and session tokens are not copied.",
+  "comparability": "Development-date cohorts have different sample sizes and are not matched-input A/B. The 30-pair fixed-response A/B is a separate archived report."
+}

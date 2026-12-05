@@ -1,0 +1,58 @@
+{
+  "kind": "pre-rendered project TTS outputs",
+  "voice_profile_from_project_docs": "child_6849",
+  "samples": [
+    {
+      "file": "01-greeting.wav",
+      "title": "인사",
+      "source": "Edge/drowsy/assets/demo/s1_greeting.wav",
+      "seconds": 3.14,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "rms": 11806,
+      "bytes": 201004,
+      "sha256": "2576db7c37df2ffe6dbbf3a7b4645ad4bc7e6a14362ecd3ed6f8e30d7320bcdb",
+      "file_sha256": "6c1a59246fb9cda0c375eab5061c84f447c21773ada892606f89db9701017d1f"
+    },
+    {
+      "file": "02-wake-up.wav",
+      "title": "1차 깨우기",
+      "source": "Edge/drowsy/assets/demo/s2_wake1.wav",
+      "seconds": 2.58,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "rms": 10765,
+      "bytes": 165164,
+      "sha256": "c722da3acdc10e576f2ba8f5dbd4236ec1fa7f56e30a04097a4eebb1c1e1324a",
+      "file_sha256": "87602e7894fcd923eebcfabee6cf59f098e775c5a2aa82ed2650abb6ff31a453"
+    },
+    {
+      "file": "03-conversation.wav",
+      "title": "대화 유도",
+      "source": "Edge/drowsy/assets/demo/s3_chat.wav",
+      "seconds": 5.64,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "rms": 9939,
+      "bytes": 361004,
+      "sha256": "b28dfe46880bee6e84a0a538f2de3afcdfe5f4833557170bad973f7aa9acdf70",
+      "file_sha256": "0a896104f3b964385c3ce0b4265a79575c0d4a82d4328495e1237df6ddc6886a"
+    },
+    {
+      "file": "04-rest-stop.wav",
+      "title": "휴식 안내",
+      "source": "Edge/drowsy/assets/demo/s3_reststop.wav",
+      "seconds": 5.2,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "rms": 10129,
+      "bytes": 332844,
+      "sha256": "75c25816e1f93d5e023744a68cf1e322183c3a8b3b95ec575489df9dda61083b",
+      "file_sha256": "97234da33238244342b0d071084dada8c8c305fd4b3a07bc471da79a694131a1"
+    }
+  ]
+}
