@@ -401,6 +401,5 @@
     }
   ],
   "incomplete_event_lines_skipped": 1,
-  "privacy": "Only timing fields, run labels and numeric event IDs are exported. Speech, GPS, network addresses and session tokens are not copied.",
   "comparability": "Development-date cohorts have different sample sizes and are not matched-input A/B. The 30-pair fixed-response A/B is a separate archived report."
 }
