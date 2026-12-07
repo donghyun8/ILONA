@@ -1,16 +1,11 @@
-# 이미지 처리 기록
+# 시각 자료
 
-| 선택 | 저장 경로 | 원본 자산 | 처리 |
-| --- | --- | --- | --- |
-| 1 | `docs/media/monitoring-a.png` | `ppt/media/image80.png` | 원본 바이트 그대로 |
-| 2 | `docs/media/monitoring-b.png` | `ppt/media/image81.png` | 원본 바이트 그대로 |
-| 3 | `docs/media/assembly.png` | `ppt/media/image129.jpeg` | 얼굴·명찰 두 영역의 개인정보 흐림 처리 |
-| 8 | `docs/media/soldering.jpg` | `ppt/media/image128.jpeg` | 원본 바이트 그대로 |
+| 파일 | 내용 |
+| --- | --- |
+| [monitoring-a.png](media/monitoring-a.png) | 얼굴 랜드마크와 EAR·MAR 모니터링 |
+| [monitoring-b.png](media/monitoring-b.png) | 운전자 상태와 PERCLOS 모니터링 |
+| [assembly.png](media/assembly.png) | 인형·Pico·스피커 배선 |
+| [soldering.jpg](media/soldering.jpg) | 회로 조립과 납땜 |
+| [voice-latency.svg](media/voice-latency.svg) | 대화 E2E와 휴대폰 재생 지연 변화 |
 
-3번은 built-in `image_gen`으로 흐림 처리한 결과에서 얼굴·명찰 부분만 가져와 원본 사진 위에 합쳤습니다. 기기·손·배선·책상 등 나머지 사진은 원본을 사용했습니다. 화면 전체를 다시 생성한 결과는 사용하지 않았습니다.
-
-3번 편집 프롬프트:
-
-> Edit target is this original project assembly photo. Apply a mild privacy blur ONLY to the partially visible face of the person leaning over the table and to the rectangular name badge on the standing person's black shirt in the upper-right quadrant. Preserve every other feature exactly: all hands, wires, circuit boards, owl-shaped physical device on table, tools, laptop, clothing, original composition, colors and 598x337 dimensions. Do not regenerate/reconstruct the scene. Do not add or remove anything. No text, captions, frames or styling. This remains documentary project evidence.
-
-[자료 설명](DEMO.md) · [README](../README.md)
+[시연 화면과 하드웨어](DEMO.md) · [README](../README.md)

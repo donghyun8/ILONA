@@ -1,19 +1,14 @@
-# GitLab 원본 이력
+# 개발 이력
 
-원본 저장소: `s15-webmobile3-sub1/S15P11A403`
-원본 브랜치: `master`
-원본 tip: `65f7224c05c1ce44e66adaec3f43aa63a0443085`
+GitLab 저장소: `s15-webmobile3-sub1/S15P11A403`
+개발 브랜치: `master`
 
-GitLab에서 조회되는 커밋 19개의 ID·작성자·날짜·병합 관계를 그대로 보존했습니다. 원격에 남아 있는 브랜치는 `master` 하나이며 태그는 없습니다.
+- [`main` 코드와 문서](https://github.com/donghyun8/ILONA/tree/main)
+- [`master` 개발 브랜치](https://github.com/donghyun8/ILONA/tree/master)
+- [`gitlab-history` 커밋 이력](https://github.com/donghyun8/ILONA/commits/gitlab-history/)
+- [Git bundle](https://drive.google.com/file/d/15AX91YHgrU8GLvko_436SwIQm9tVzQdj/view)
 
-- [`master` 원본](https://github.com/donghyun8/ILONA/tree/master)
-- [`gitlab-history` 원본 이력 진입점](https://github.com/donghyun8/ILONA/commits/gitlab-history/)
-- [`main` 정리본](https://github.com/donghyun8/ILONA/tree/main): 원본 tip 위에 README·문서·시각자료를 추가했습니다.
-- [Drive 원본 Git bundle](https://drive.google.com/file/d/15AX91YHgrU8GLvko_436SwIQm9tVzQdj/view): 전체 Git 이력을 독립적으로 복원할 수 있습니다.
-
-GitHub와 Drive 보관본은 모두 비공개입니다. 기본 브랜치의 코드는 원본과 동일하며, 소개 문서와 시연 자료를 추가했습니다.
-
-## 원본 커밋 목록
+## GitLab 개발 커밋
 
 | 커밋 | 날짜 | 내용 |
 | --- | --- | --- |

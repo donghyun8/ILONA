@@ -9,10 +9,9 @@
 
 `Jetson Orin Nano` · `MediaPipe` · `FastAPI` · `Whisper` · `Kanana` · `GPT-SoVITS` · `Android` · `Pico`
 
-[음성 최적화 기여](#내-주요-기여--음성-e2e-통합계측최적화) · [TTS 샘플](#tts-목소리-샘플) · [화면과 제작 과정](#화면과-제작-과정) · [동작 구조](#동작-구조) · [성능 기록](#성능-기록) · [실행](#실행) · [원본 이력](#원본-이력)
+[음성 최적화 기여](#내-주요-기여--음성-e2e-통합계측최적화) · [TTS 샘플](#tts-목소리-샘플) · [화면과 제작 과정](#화면과-제작-과정) · [동작 구조](#동작-구조) · [성능 기록](#성능-기록) · [실행](#실행) · [개발 이력](#개발-이력)
 
-**음성 대화 E2E 평균 10.23초 → 2.25초 · 78.0% 감소**<br>
-마지막 유성 프레임 → 첫 재생 ACK · 초기 3턴 / 후속 대화 18턴
+**음성 대화 E2E 평균 10.23초 → 2.25초 · 78.0% 감소**
 
 </div>
 
@@ -26,27 +25,25 @@ STT·LLM·TTS를 연결해 대화가 되게 만드는 것에서 시작했습니�
 - **재생·안정성:** HTTPS·AudioWorklet 폴백, Pico ACK, 연결 유지·복구를 점검했습니다.
 - **응답 전략:** 정형 경고는 템플릿·캐시로, 자유 대화는 생성 경로로 분리했습니다.
 
-![원본 로그에서 다시 계산한 음성 응답 지연](docs/media/voice-latency.svg)
+![음성 응답 지연 개선](docs/media/voice-latency.svg)
 
-개발 당시 날짜별 운영 기록을 재집계한 결과입니다. 표본과 실행 조건이 달라 각 변화량을 한 가지 변경의 효과로 단정하지 않습니다. 최종 대화 18건과 서버 경고 14건도 구분했습니다.
-
-**[어떤 문제를 어떻게 줄였는지: 기여·설계·실험 과정](docs/VOICE_LATENCY.md)** · [원본 로그 근거와 재집계 CSV](docs/evidence/voice-latency/README.md)
+**[음성 파이프라인 최적화 과정](docs/VOICE_LATENCY.md)** · [성능 기록](docs/evidence/voice-latency/README.md)
 
 ## TTS 목소리 샘플
 
-실제 Edge 자료에 남아 있던 프로젝트 캐릭터 음성입니다. 기존에 렌더링된 WAV 원본을 그대로 가져왔습니다.
+인사·졸음 경고·대화 유도·휴식 안내를 위한 프로젝트 캐릭터의 TTS 음성입니다.
 
 | 인사 · 3.14초 | 깨우기 · 2.58초 | 대화 유도 · 5.64초 | 휴식 안내 · 5.20초 |
 | :---: | :---: | :---: | :---: |
 | [듣기·다운로드](docs/audio/01-greeting.wav) | [듣기·다운로드](docs/audio/02-wake-up.wav) | [듣기·다운로드](docs/audio/03-conversation.wav) | [듣기·다운로드](docs/audio/04-rest-stop.wav) |
 
-미리 생성한 시연 음원으로, 실시간 응답 지연을 측정한 녹음과 구분합니다. [음원 출처·형식·SHA-256](docs/audio/README.md)
+[음성 샘플 설명](docs/audio/README.md)
 
 ## 화면과 제작 과정
 
 ### 얼굴 랜드마크와 상태 지표
 
-얼굴의 눈·입·자세를 관찰하고 시간 구간의 상태를 평가합니다. 아래는 프로젝트 자료에서 선택한 화면이며, 표시된 수치는 각 캡처 장면의 값입니다.
+얼굴의 눈·입·자세를 관찰하고 EAR·MAR·PERCLOS 등 시간 구간의 상태 지표를 평가합니다.
 
 | 모니터링 화면 A | 모니터링 화면 B |
 | :---: | :---: |
@@ -61,7 +58,7 @@ Edge의 판단을 실제 소리와 LED 출력으로 전달하기 위해 Pico·I2
 | :---: | :---: |
 | ![인형과 스피커·Pico 회로를 연결하는 과정](docs/media/assembly.png) | ![회로를 조립하고 납땜하는 과정](docs/media/soldering.jpg) |
 
-[선택 자료와 원본 출처](docs/DEMO.md) · [이미지 처리 기록](docs/MEDIA.md)
+[시연 화면과 하드웨어](docs/DEMO.md)
 
 ## 동작 구조
 
@@ -93,16 +90,16 @@ flowchart LR
 
 ## 성능 기록
 
-발화 종료부터 첫 재생까지의 대화 E2E는 원본 로그를 다시 집계했습니다. 경고·통제 실험은 측정 경로를 구분해 표시합니다.
+발화 종료부터 첫 음성 재생까지의 대화 응답 지연을 추적하고, 입력 스트리밍·출력 재생·상황별 응답 경로를 개선했습니다.
 
 | 계측 대상 | 기록 | 근거 |
 | --- | --- | --- |
-| 대화 E2E · 날짜별 평균 | `10.23초(n=3) → 3.43초(n=144) → 2.83초(n=58) → 2.25초(n=18)` | [계측 CSV·집계](docs/evidence/voice-latency/README.md) |
-| 서버 경고 · 08-05 별도 경로 | `1.27초(n=14)` | [이벤트 분류 근거](docs/evidence/voice-latency/provenance.json) |
+| 대화 E2E · 날짜별 평균 | `10.23초 → 3.43초 → 2.83초 → 2.25초` | [음성 지연 기록](docs/evidence/voice-latency/README.md) |
+| 서버 경고 | 평균 `1.27초` | [경고·대화 기록](docs/evidence/voice-latency/README.md) |
 | 고정 응답 30쌍 · 마지막 PCM → 첫 WAV | REST 평균 `1476.4ms` → 스트리밍 `1117.5ms` | [당시 통제 A/B 보고서](Edge/drowsy/docs/11_fixed_reply_streaming_ab_report_20260730.md) |
 | 로컬 캐시 · 1차 개입 경로 | 약 `85ms` 기록 | [연결 안정화·계측 기록](Edge/drowsy/docs/33_conversation_quality_and_connection_stability_20260807.md) |
 
-날짜별 대화 기록은 발화·응답을 고정한 A/B가 아닙니다. 이번 정리에서는 기존 로그를 검증했으며 장비 성능을 새로 측정하지 않았습니다. [지표 정의와 남은 병목](docs/VOICE_LATENCY.md)
+[구간별 병목과 개선 과정](docs/VOICE_LATENCY.md)
 
 ## 실행
 
@@ -116,14 +113,12 @@ flowchart LR
 
 [실행 가이드와 문서 탐색](docs/SETUP.md)에서 시작합니다. 모델 가중치와 실제 장치, 현재 환경의 주소·자격 정보는 별도로 준비해야 합니다.
 
-## 원본 이력
+## 개발 이력
 
-GitLab 원본 **19커밋의 ID·작성자·날짜·병합 관계를 그대로 보존**했습니다.
+- [`main`](https://github.com/donghyun8/ILONA/tree/main): 코드와 프로젝트 문서
+- [`master`](https://github.com/donghyun8/ILONA/tree/master): GitLab 개발 브랜치
+- [`gitlab-history`](https://github.com/donghyun8/ILONA/commits/gitlab-history/): 개발 커밋 이력
 
-- [`main`](https://github.com/donghyun8/ILONA/tree/main): 원본 코드 위에 소개 문서와 선택한 사진을 추가한 정리본
-- [`master`](https://github.com/donghyun8/ILONA/tree/master): GitLab 원본 tip 그대로
-- [`gitlab-history`](https://github.com/donghyun8/ILONA/commits/gitlab-history/): 원본 커밋 이력을 보는 진입점
+[커밋 목록](docs/HISTORY.md) · [프로젝트 자료](https://drive.google.com/drive/folders/1Yhml0mYOwyIAQyD9hUKJ4frDBgYQoUHl)
 
-[커밋 목록·복원 안내](docs/HISTORY.md) · [Drive 원본 자료](https://drive.google.com/drive/folders/1Yhml0mYOwyIAQyD9hUKJ4frDBgYQoUHl)
-
-원본 코드와 문서에는 `IRONA`, `1LONA` 표기도 함께 사용됩니다. 저장소는 private으로 유지합니다.
+코드와 문서에는 `IRONA`, `1LONA` 표기도 함께 사용됩니다.

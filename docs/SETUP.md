@@ -26,7 +26,7 @@ ILONA_FRONTEND_DIST=../frontend \
   python -m unittest discover -s tests -p "test_*.py"
 ```
 
-원본 문서에는 424개 테스트의 실행 기록이 있습니다. Pico 계약 테스트까지 실행하려면 `ILONA_PICO_FIRMWARE`를 MCU의 `main.py` 경로로 지정합니다. 개발 환경을 준비하지 않은 PC에서 이 명령만으로 실제 카메라·장치가 재현되는 것은 아닙니다.
+Pico 계약 테스트까지 실행하려면 `ILONA_PICO_FIRMWARE`를 MCU의 `main.py` 경로로 지정합니다.
 
 ## 음성 GPU 서버
 
@@ -35,9 +35,5 @@ ILONA_FRONTEND_DIST=../frontend \
 ## 백엔드와 앱
 
 휴게소 백엔드는 Java 21, Maven Wrapper, PostgreSQL/PostGIS를 사용합니다. Android 앱은 `App/`의 Gradle 프로젝트입니다. 상세 설정은 파트별 포팅 문서를 따릅니다. 기존 배포 주소·계정 설정은 당시 구성 기록이므로 현재 환경의 주소와 자격 정보로 준비해야 합니다.
-
-## 이번 이전에서 확인한 범위
-
-Git 무결성, 원본 19커밋과 참조, 코드 보존, 새 문서 링크, 미디어 디코딩과 원격 반영을 확인했습니다. 실제 차량·Orin·Pico를 연결한 통합 재실행이나 음성 모델 전체 재설치는 하지 않았습니다.
 
 [README](../README.md)
