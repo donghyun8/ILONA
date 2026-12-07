@@ -9,7 +9,7 @@
 
 `Jetson Orin Nano` · `MediaPipe` · `FastAPI` · `Whisper` · `Kanana` · `GPT-SoVITS` · `Android` · `Pico`
 
-[음성 최적화 기여](#내-주요-기여--음성-e2e-통합계측최적화) · [TTS 샘플](#tts-목소리-샘플) · [화면과 제작 과정](#화면과-제작-과정) · [동작 구조](#동작-구조) · [성능 기록](#성능-기록) · [실행](#실행) · [개발 이력](#개발-이력)
+[음성 최적화 기여](#내-주요-기여--음성-e2e-통합계측최적화) · [TTS 샘플](#tts-목소리-샘플) · [화면과 제작 과정](#화면과-제작-과정) · [동작 구조](#동작-구조) · [성능 기록](#성능-기록) · [실행](#실행)
 
 **음성 대화 E2E 평균 10.23초 → 2.25초 · 78.0% 감소**
 
@@ -112,13 +112,3 @@ flowchart LR
 5. Android 앱을 연결하고 개인별 캘리브레이션 후 통합 흐름을 확인합니다.
 
 [실행 가이드와 문서 탐색](docs/SETUP.md)에서 시작합니다. 모델 가중치와 실제 장치, 현재 환경의 주소·자격 정보는 별도로 준비해야 합니다.
-
-## 개발 이력
-
-- [`main`](https://github.com/donghyun8/ILONA/tree/main): 코드와 프로젝트 문서
-- [`master`](https://github.com/donghyun8/ILONA/tree/master): GitLab 개발 브랜치
-- [`gitlab-history`](https://github.com/donghyun8/ILONA/commits/gitlab-history/): 개발 커밋 이력
-
-[커밋 목록](docs/HISTORY.md) · [프로젝트 자료](https://drive.google.com/drive/folders/1Yhml0mYOwyIAQyD9hUKJ4frDBgYQoUHl)
-
-코드와 문서에는 `IRONA`, `1LONA` 표기도 함께 사용됩니다.
